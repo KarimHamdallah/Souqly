@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "server" : "json-server db.json --watch --port 3000 -m ./node_modules/json-server-auth"
+    "server": "json-server db.json --watch --port 3000 -m ./node_modules/json-server-auth"
   },
   "keywords": [],
   "author": "",
@@ -12,5 +12,9 @@
   "devDependencies": {
     "json-server": "^0.17.4",
     "json-server-auth": "^2.1.0"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2"
   }
 }
