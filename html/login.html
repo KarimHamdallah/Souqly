@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login · Souqly</title>
+
+    <!-- Inter font (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+
+    <!-- Bootstrap Icons (icons only, not Bootstrap itself) -->
+    <link
+      rel="stylesheet"
+      href="../node_modules/bootstrap-icons/font/bootstrap-icons.min.css"
+    />
+
+    <!-- Tailwind output (generated from css/input.css by "npm run css") -->
+    <link rel="stylesheet" href="../css/output.css" />
+
+    <!-- Tab icon -->
+    <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml" />
+  </head>
+
+  <body
+    class="bg-linear-to-br from-violet-100 via-white to-teal-100 font-sans"
+  >
+    <div class="flex justify-center items-center h-screen">
+      <div class="w-full max-w-sm">
+        <a
+          href="../index.html"
+          class="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-800"
+        >
+          <i class="bi bi-arrow-left"></i>
+          Back to home
+        </a>
+
+      <div class="bg-white p-8 rounded-lg shadow-[0_0_30px_rgba(0,0,0,0.1)]">
+        <div class="flex items-center justify-center gap-2 mb-4">
+          <img src="../assets/images/logo.svg" alt="Souqly logo" width="36" height="36" class="size-9" />
+          <span class="text-xl font-bold">Souqly</span>
+        </div>
+        <h1 class="text-2xl font-bold text-center mb-1">Welcome back</h1>
+        <p class="text-sm text-slate-500 text-center mb-6">
+          Sign in to buy products or manage your listings
+        </p>
+
+        <!-- Shown only when coming from the register page -->
+        <p id="successMessage" class="mb-4 rounded-xl border border-green-200 bg-green-100 p-2 text-center text-sm font-medium text-green-700 animate-slide-in" hidden>
+          <i class="bi bi-check-circle"></i>
+          Account created successfully. You can now log in.
+        </p>
+
+        <!-- Login error (wrong email/password or banned account), filled by login.js -->
+        <p id="loginError" class="mb-4 rounded-xl border border-red-200 bg-red-100 p-2 text-center text-sm font-medium text-red-600" hidden></p>
+
+        <form id="loginForm">
+          <div class="mb-4">
+            <label for="email" class="block text-sm font-medium mb-1.5"
+              >Email address</label
+            >
+            <input
+              type="email"
+              id="email"
+              placeholder="name@example.com"
+              required
+              class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/15"
+            />
+          </div>
+
+          <div class="mb-6">
+            <label for="password" class="block text-sm font-medium mb-1.5"
+              >Password</label
+            >
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter your password"
+              required
+              class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/15"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full rounded-lg bg-primary py-2.5 text-sm font-semibold text-white hover:bg-primary-hover cursor-pointer transition-colors"
+          >
+            Login
+          </button>
+        </form>
+
+        <p class="mt-6 text-center text-sm text-slate-500">
+          Don't have an account?
+          <a
+            href="register.html"
+            class="font-semibold text-primary hover:underline transition-colors"
+            >Register</a
+          >
+        </p>
+      </div>
+      </div>
+    </div>
+
+    <script type="module" src="../js/login.js"></script>
+  </body>
+</html>

@@ -1,26 +1,155 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ECommerce Platform</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Souqly · Buy and sell anything</title>
 
-  <!-- Add Bootstrap CSS -->
-  <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/style.css">
-  
-  <!-- Add Bootstrap Icons -->
-  <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+    <!-- Inter font (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
 
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
+    <!-- Bootstrap Icons (icons only, not Bootstrap itself) -->
+    <link
+      rel="stylesheet"
+      href="node_modules/bootstrap-icons/font/bootstrap-icons.min.css"
+    />
 
-  
-  <script type="module" src="js/main.js"></script>
+    <!-- Tailwind output (generated from css/input.css by "npm run css") -->
+    <link rel="stylesheet" href="css/output.css" />
 
-  <!-- Add Bootstrap JS -->
-  <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-  <script type="module" src="js/main.js"></script>
-</body>
+    <!-- Tab icon -->
+    <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml" />
+  </head>
+
+  <body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-900 antialiased">
+    <!-- ================= Navbar ================= -->
+    <!-- sticky + white/80 + backdrop-blur = "glass" navbar that stays on top while scrolling -->
+    <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/80 backdrop-blur">
+      <nav class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-2">
+          <img src="assets/images/logo.svg" alt="Souqly logo" width="32" height="32" class="size-8" />
+          <span class="text-lg font-bold">Souqly</span>
+        </a>
+
+        <!-- Search (hidden on small screens) -->
+        <div class="relative mx-auto hidden w-full max-w-md md:block">
+          <i class="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-sm text-slate-400"></i>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search products on Souqly..."
+            class="w-full rounded-lg border border-slate-300 bg-white py-2 pr-3 pl-9 text-sm focus:border-primary focus:ring-4 focus:ring-primary/15 focus:outline-none"
+          />
+        </div>
+
+        <!-- Guest buttons (home.js will swap these when the user is logged in) -->
+        <div id="guestLinks" class="ml-auto flex items-center gap-2">
+          <a
+            href="html/login.html"
+            class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100"
+            >Login</a
+          >
+          <a
+            href="html/register.html"
+            class="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover"
+            >Register</a
+          >
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <!-- ================= Hero ================= -->
+      <section class="bg-linear-to-br from-violet-100 via-white to-teal-100">
+        <div class="mx-auto max-w-6xl px-4 py-16">
+          <h1 class="max-w-xl text-4xl font-bold md:text-5xl">
+            Buy and sell anything on
+            <!-- Gradient text: gradient background, clipped to the letters -->
+            <span class="bg-linear-to-r from-primary to-accent bg-clip-text text-transparent">Souqly</span>
+          </h1>
+          <p class="mt-4 max-w-lg text-slate-600">
+            Discover quality items from independent sellers, or list your own products in minutes.
+          </p>
+          <div class="mt-8 flex gap-3">
+            <a
+              href="#products"
+              class="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover"
+              >Start shopping</a
+            >
+            <a
+              href="html/login.html"
+              class="rounded-lg border border-primary bg-white px-5 py-2.5 text-sm font-semibold text-primary hover:bg-primary/5"
+              >Start selling</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Products ================= -->
+      <section id="products" class="mx-auto max-w-6xl px-4 py-10">
+        <!-- Category filter (home.js will use data-category to filter) -->
+        <div id="categoryFilter" class="flex flex-wrap gap-2">
+          <button data-category="all" class="cursor-pointer rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-white">All</button>
+          <button data-category="electronics" class="cursor-pointer rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm font-medium hover:bg-slate-100">Electronics</button>
+          <button data-category="fashion" class="cursor-pointer rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm font-medium hover:bg-slate-100">Fashion</button>
+          <button data-category="home" class="cursor-pointer rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm font-medium hover:bg-slate-100">Home</button>
+          <button data-category="sports" class="cursor-pointer rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm font-medium hover:bg-slate-100">Sports</button>
+        </div>
+
+        <!-- Count + sort -->
+        <div class="mt-6 flex items-center justify-between">
+          <p id="productsCount" class="text-sm text-slate-500">Showing 0 products</p>
+          <select
+            id="sortSelect"
+            class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-primary focus:outline-none"
+          >
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+          </select>
+        </div>
+
+        <!-- Products grid: 1 column on mobile, 2 on small, 3 on medium, 4 on large screens -->
+        <div id="productsGrid" class="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <!-- Example card: home.js will build one of these for every product from the API -->
+          <div class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+            <img
+              src="https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/thumbnail.webp"
+              alt="Apple Airpods"
+              class="aspect-square w-full bg-slate-100 object-cover"
+            />
+            <div class="flex flex-1 flex-col p-4">
+              <p class="text-xs font-semibold tracking-wide text-primary uppercase">Electronics</p>
+              <h3 class="mt-1 font-semibold">Apple Airpods</h3>
+              <p class="mt-1 font-bold text-price">$129.99</p>
+              <a
+                href="html/product.html?id=1"
+                class="mt-4 rounded-lg border border-primary py-2 text-center text-sm font-semibold text-primary hover:bg-primary hover:text-white"
+                >View details</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= Footer ================= -->
+    <footer class="border-t border-slate-200 bg-white">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 text-sm text-slate-500">
+        <div class="flex items-center gap-2">
+          <img src="assets/images/logo.svg" alt="" width="20" height="20" class="size-5" />
+          <span><span class="font-semibold text-slate-700">Souqly</span> — Community Marketplace</span>
+        </div>
+        <p>&copy; 2026 Souqly. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="js/home.js"></script>
+  </body>
 </html>

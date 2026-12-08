@@ -1,32 +1,123 @@
 {
   "users": [
     {
-      "id": 1,
-      "name": "Jane Doe",
+      "email": "KarimHamdallah2@gmail.com",
+      "password": "$2a$10$SaWaLPeGzsZEMK84nJwcweotmjW1uToHxkU55gMzPa1CU53W3PhsO",
+      "name": "Karim Hamdallah",
       "role": "user",
       "isActive": true,
-      "email": "jane@example.com",
-      "password": "hashed_password"
-    },
-    {
-      "id": 2,
-      "name": "John Smith",
-      "role": "user",
-      "isActive": true,
-      "email": "john@example.com",
-      "password": "hashed_password"
+      "id": 1
     }
   ],
   "products": [
     {
       "id": 1,
-      "title": "Smart Watch",
-      "description": "Water resistant smart watch with heart rate tracking",
+      "title": "Apple Airpods",
+      "description": "The Apple Airpods offer a seamless wireless audio experience. With easy pairing, high-quality sound, and Siri integration, they are perfect for on-the-go listening.",
       "category": "electronics",
-      "image": "data:image/png;base64,...",
+      "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods/thumbnail.webp",
       "sellerId": 1,
-      "price": 150,
+      "price": 129.99,
       "stock": 25,
+      "isApproved": true
+    },
+    {
+      "id": 2,
+      "title": "Lenovo Yoga 920",
+      "description": "The Lenovo Yoga 920 is a 2-in-1 convertible laptop with a flexible hinge, allowing you to use it as a laptop or tablet, offering versatility and portability.",
+      "category": "electronics",
+      "image": "https://cdn.dummyjson.com/product-images/laptops/lenovo-yoga-920/thumbnail.webp",
+      "sellerId": 1,
+      "price": 1099.99,
+      "stock": 8,
+      "isApproved": true
+    },
+    {
+      "id": 3,
+      "title": "Samsung Galaxy S10",
+      "description": "The Samsung Galaxy S10 is a flagship device featuring a dynamic AMOLED display, versatile camera system, and powerful performance. It represents innovation and excellence in smartphone technology.",
+      "category": "electronics",
+      "image": "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s10/thumbnail.webp",
+      "sellerId": 1,
+      "price": 699.99,
+      "stock": 12,
+      "isApproved": true
+    },
+    {
+      "id": 4,
+      "title": "Heshe Women's Leather Bag",
+      "description": "The Heshe Women's Leather Bag is a luxurious and high-quality leather bag for the sophisticated woman. With a timeless design and durable craftsmanship, it's a versatile accessory.",
+      "category": "fashion",
+      "image": "https://cdn.dummyjson.com/product-images/womens-bags/heshe-women's-leather-bag/thumbnail.webp",
+      "sellerId": 1,
+      "price": 129.99,
+      "stock": 15,
+      "isApproved": true
+    },
+    {
+      "id": 5,
+      "title": "Nike Air Jordan 1 Red And Black",
+      "description": "The Nike Air Jordan 1 in Red and Black is an iconic basketball sneaker known for its stylish design and high-performance features, making it a favorite among sneaker enthusiasts and athletes.",
+      "category": "fashion",
+      "image": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/thumbnail.webp",
+      "sellerId": 1,
+      "price": 149.99,
+      "stock": 10,
+      "isApproved": true
+    },
+    {
+      "id": 6,
+      "title": "Brown Leather Belt Watch",
+      "description": "The Brown Leather Belt Watch is a stylish timepiece with a classic design. Featuring a genuine leather strap and a sleek dial, it adds a touch of sophistication to your look.",
+      "category": "fashion",
+      "image": "https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/thumbnail.webp",
+      "sellerId": 1,
+      "price": 89.99,
+      "stock": 20,
+      "isApproved": true
+    },
+    {
+      "id": 7,
+      "title": "Table Lamp",
+      "description": "The Table Lamp is a functional and decorative lighting solution for your living space. With a modern design, it provides both ambient and task lighting, enhancing the atmosphere.",
+      "category": "home",
+      "image": "https://cdn.dummyjson.com/product-images/home-decoration/table-lamp/thumbnail.webp",
+      "sellerId": 1,
+      "price": 49.99,
+      "stock": 30,
+      "isApproved": true
+    },
+    {
+      "id": 8,
+      "title": "Tennis Racket",
+      "description": "The Tennis Racket is an essential piece of equipment used in the sport of tennis. It features a frame with strings and a grip, allowing players to hit the tennis ball.",
+      "category": "sports",
+      "image": "https://cdn.dummyjson.com/product-images/sports-accessories/tennis-racket/thumbnail.webp",
+      "sellerId": 1,
+      "price": 49.99,
+      "stock": 18,
+      "isApproved": true
+    },
+    {
+      "id": 9,
+      "title": "Black Sun Glasses",
+      "description": "The Black Sun Glasses are a classic and stylish choice, featuring a sleek black frame and tinted lenses. They provide both UV protection and a fashionable look.",
+      "category": "fashion",
+      "image": "https://cdn.dummyjson.com/product-images/sunglasses/black-sun-glasses/thumbnail.webp",
+      "sellerId": 1,
+      "price": 29.99,
+      "stock": 40,
+      "isApproved": false
+    },
+    {
+      "id": 10,
+      "title": "Boxed Blender",
+      "description": "The Boxed Blender is a powerful and compact blender perfect for smoothies, shakes, and more. Its convenient design and multiple functions make it a versatile kitchen appliance.",
+      "category": "home",
+      "image": "https://cdn.dummyjson.com/product-images/kitchen-accessories/boxed-blender/thumbnail.webp",
+      "sellerId": 1,
+      "price": 39.99,
+      "stock": 14,
       "isApproved": false
     }
   ],
