@@ -279,7 +279,7 @@
       "image": "https://cdn.dummyjson.com/product-images/sports-accessories/tennis-ball/thumbnail.webp",
       "sellerId": 2,
       "price": 9.99,
-      "stock": 60,
+      "stock": 41,
       "isApproved": true
     }
   ],
@@ -290,6 +290,111 @@
       "userId": 2,
       "quantity": 1,
       "totalAmount": 150
+    },
+    {
+      "productId": 24,
+      "userId": 1,
+      "quantity": 1,
+      "totalAmount": 9.99,
+      "id": 2
+    },
+    {
+      "productId": 24,
+      "userId": 1,
+      "quantity": 1,
+      "totalAmount": 9.99,
+      "id": 3
+    },
+    {
+      "productId": 24,
+      "userId": 1,
+      "quantity": 1,
+      "totalAmount": 9.99,
+      "id": 4
+    },
+    {
+      "productId": 24,
+      "userId": 1,
+      "quantity": 17,
+      "totalAmount": 169.83,
+      "id": 5
+    },
+    {
+      "productId": 24,
+      "userId": 1,
+      "quantity": 1,
+      "totalAmount": 9.99,
+      "id": 6
+    },
+    {
+      "productId": 24,
+      "userId": 1,
+      "quantity": 1,
+      "totalAmount": 9.99,
+      "id": 7
+    },
+    {
+      "productId": 24,
+      "userId": 1,
+      "quantity": 1,
+      "totalAmount": 9.99,
+      "id": 8
+    },
+    {
+      "productId": 24,
+      "userId": 1,
+      "quantity": 1,
+      "totalAmount": 9.99,
+      "id": 9
+    },
+    {
+      "productId": 24,
+      "userId": 1,
+      "quantity": 1,
+      "totalAmount": 9.99,
+      "id": 10
+    },
+    {
+      "productId": 24,
+      "userId": 1,
+      "quantity": 10,
+      "totalAmount": 99.9,
+      "id": 11
+    },
+    {
+      "productId": 24,
+      "userId": 1,
+      "quantity": 1,
+      "totalAmount": 9.99,
+      "id": 12
+    },
+    {
+      "productId": 24,
+      "userId": 1,
+      "quantity": 1,
+      "totalAmount": 9.99,
+      "id": 13
+    },
+    {
+      "productId": 24,
+      "userId": 1,
+      "quantity": 1,
+      "totalAmount": 9.99,
+      "id": 14
+    },
+    {
+      "productId": 24,
+      "userId": 1,
+      "quantity": 1,
+      "totalAmount": 9.99,
+      "id": 15
+    },
+    {
+      "productId": 24,
+      "userId": 1,
+      "quantity": 1,
+      "totalAmount": 9.99,
+      "id": 16
     }
   ]
 }

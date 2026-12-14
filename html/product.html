@@ -95,6 +95,59 @@
       </div>
     </main>
 
+    <!-- ================= Checkout dialog (mock payment) ================= -->
+    <dialog id="checkoutDialog" class="m-auto w-full max-w-md rounded-2xl bg-white p-0 shadow-xl backdrop:bg-slate-900/40">
+      <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+        <h2 class="font-semibold">Checkout confirmation</h2>
+        <button id="closeCheckoutBtn" class="cursor-pointer text-slate-400 hover:text-slate-700">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <div class="p-5">
+        <div class="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
+          <img id="checkoutImage" src="" alt="" class="size-14 rounded-lg bg-slate-100 object-cover" />
+          <div class="flex-1">
+            <p id="checkoutTitle" class="text-sm font-semibold"></p>
+            <p id="checkoutLine" class="text-xs text-slate-500"></p>
+          </div>
+          <div class="text-right">
+            <p class="text-xs text-slate-500">Total</p>
+            <p id="checkoutTotal" class="font-bold text-price"></p>
+          </div>
+        </div>
+
+        <p id="checkoutError" class="mt-4 rounded-xl border border-red-200 bg-red-100 p-2 text-center text-sm font-medium text-red-600" hidden></p>
+      </div>
+
+      <div class="flex justify-end gap-2 border-t border-slate-200 px-5 py-4">
+        <button id="cancelCheckoutBtn" class="cursor-pointer rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100">
+          Cancel
+        </button>
+        <button id="confirmOrderBtn" class="cursor-pointer rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-50">
+          Confirm order
+        </button>
+      </div>
+    </dialog>
+
+    <!-- ================= Success dialog ================= -->
+    <dialog id="successDialog" class="relative m-auto w-full max-w-sm rounded-2xl bg-white p-6 text-center shadow-xl backdrop:bg-slate-900/40">
+      <button id="closeSuccessBtn" class="absolute top-4 right-4 cursor-pointer text-slate-400 hover:text-slate-700">
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <i class="bi bi-check-circle-fill text-5xl text-green-600"></i>
+      <h2 class="mt-3 text-lg font-semibold">Order placed!</h2>
+      <p class="mt-1 text-sm text-slate-500">Thank you for shopping on Souqly.</p>
+      <div class="mt-6 flex justify-center gap-2">
+        <a href="../index.html" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100">
+          Continue shopping
+        </a>
+        <a href="my-orders.html" class="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover">
+          My orders
+        </a>
+      </div>
+    </dialog>
+
     <!-- ================= Footer ================= -->
     <footer class="border-t border-slate-200 bg-white">
       <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 text-sm text-slate-500">

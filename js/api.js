@@ -97,3 +97,37 @@ export function getProduct(id)
     return response.json();
   });
 }
+
+// changes = only the fields to update, e.g. { stock: 10 }
+export function updateProduct(id, changes)
+{
+  return fetch(`${API_URL}/products/${id}`,
+    {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(changes)
+  }).then(function(response)
+  {
+    if(!response.ok)
+      throw new Error(`Failed to update product: ${response.status}`);
+
+    return response.json();
+  });
+}
+
+// order = { productId, userId, quantity, totalAmount }
+export function addOrder(order)
+{
+  return fetch(`${API_URL}/orders`,
+    {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(order)
+  }).then(function(response)
+  {
+    if(!response.ok)
+      throw new Error(`Failed to add order: ${response.status}`);
+
+    return response.json();
+  });
+}

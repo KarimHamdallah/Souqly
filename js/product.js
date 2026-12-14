@@ -1,4 +1,4 @@
-import { getProduct, getUser } from "./api.js";
+import { getProduct, getUser, addOrder, updateProduct } from "./api.js";
 
 // ================= Page elements =================
 
@@ -74,6 +74,73 @@ buyBtn.addEventListener("click", () => {
   }
 
   buyMessage.hidden = true;
+  openCheckout(quantity);
+});
+
+// ================= Checkout (mock payment) =================
+
+const checkoutDialog = document.getElementById("checkoutDialog");
+const successDialog = document.getElementById("successDialog");
+const confirmOrderBtn = document.getElementById("confirmOrderBtn");
+const checkoutError = document.getElementById("checkoutError");
+
+let selectedQuantity = 1;
+
+function openCheckout(quantity) {
+  selectedQuantity = quantity;
+  const total = (currentProduct.price * quantity).toFixed(2);
+
+  document.getElementById("checkoutImage").src = currentProduct.image;
+  document.getElementById("checkoutTitle").textContent = currentProduct.title;
+  document.getElementById("checkoutLine").textContent = `$${currentProduct.price} × ${quantity}`;
+  document.getElementById("checkoutTotal").textContent = `$${total}`;
+
+  checkoutError.hidden = true;
+  checkoutDialog.showModal();
+}
+
+document.getElementById("closeCheckoutBtn").addEventListener("click", () => {
+  checkoutDialog.close();
+});
+
+document.getElementById("cancelCheckoutBtn").addEventListener("click", () => {
+  checkoutDialog.close();
+});
+
+document.getElementById("closeSuccessBtn").addEventListener("click", () => {
+  successDialog.close();
+});
+
+confirmOrderBtn.addEventListener("click", () => {
+  const order = {
+    productId: currentProduct.id,
+    userId: user.id,
+    quantity: selectedQuantity,
+    totalAmount: Number((currentProduct.price * selectedQuantity).toFixed(2)),
+  };
+
+  confirmOrderBtn.disabled = true;
+
+  addOrder(order)
+    .then((savedOrder) => {
+      const newStock = currentProduct.stock - selectedQuantity;
+      return updateProduct(currentProduct.id, { stock: newStock });
+    })
+    .then((updatedProduct) => {
+      currentProduct = updatedProduct;
+      renderProduct(updatedProduct);
+      setupBuyButton(updatedProduct);
+
+      checkoutDialog.close();
+      successDialog.showModal();
+    })
+    .catch((error) => {
+      checkoutError.textContent = "Could not place the order. Please try again.";
+      checkoutError.hidden = false;
+    })
+    .finally(() => {
+      confirmOrderBtn.disabled = false;
+    });
 });
 
 // ================= Load the product =================
