@@ -93,26 +93,40 @@
 
       <!-- ================= Products ================= -->
       <section id="products" class="mx-auto max-w-6xl px-4 py-10">
-        <!-- Category filter (home.js will use data-category to filter) -->
-        <div id="categoryFilter" class="flex flex-wrap gap-2">
-          <button data-category="all" class="cursor-pointer rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-white">All</button>
-          <button data-category="electronics" class="cursor-pointer rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm font-medium hover:bg-slate-100">Electronics</button>
-          <button data-category="fashion" class="cursor-pointer rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm font-medium hover:bg-slate-100">Fashion</button>
-          <button data-category="home" class="cursor-pointer rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm font-medium hover:bg-slate-100">Home</button>
-          <button data-category="sports" class="cursor-pointer rounded-full border border-slate-300 bg-white px-4 py-1.5 text-sm font-medium hover:bg-slate-100">Sports</button>
-        </div>
+        <!-- Category filter: buttons are built by home.js from the products' categories -->
+        <div id="categoryFilter" class="flex flex-wrap gap-2"></div>
 
-        <!-- Count + sort -->
-        <div class="mt-6 flex items-center justify-between">
+        <!-- Count + price filter + sort -->
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
           <p id="productsCount" class="text-sm text-slate-500">Showing 0 products</p>
-          <select
-            id="sortSelect"
-            class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-primary focus:outline-none"
-          >
-            <option value="featured">Featured</option>
-            <option value="price-asc">Price: low to high</option>
-            <option value="price-desc">Price: high to low</option>
-          </select>
+
+          <div class="flex items-center gap-2">
+            <input
+              type="number"
+              id="minPrice"
+              min="0"
+              placeholder="Min $"
+              class="w-24 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-primary focus:outline-none"
+            />
+            <span class="text-slate-400">-</span>
+            <input
+              type="number"
+              id="maxPrice"
+              min="0"
+              placeholder="Max $"
+              class="w-24 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-primary focus:outline-none"
+            />
+
+            <!-- value = the "_order" sent to json-server ("" = no sorting) -->
+            <select
+              id="sortSelect"
+              class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-primary focus:outline-none"
+            >
+              <option value="">Featured</option>
+              <option value="asc">Price: low to high</option>
+              <option value="desc">Price: high to low</option>
+            </select>
+          </div>
         </div>
 
         <!-- Products grid: 1 column on mobile, 2 on small, 3 on medium, 4 on large screens -->

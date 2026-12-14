@@ -7,6 +7,14 @@
       "role": "user",
       "isActive": true,
       "id": 1
+    },
+    {
+      "email": "hema@example.com",
+      "password": "$2a$10$4uZ9GcRaTWedjYx1mJVz.uiGIirc0Bh7DhrEdDHOJoHCQQfEIgTcC",
+      "name": "Hema",
+      "role": "user",
+      "isActive": true,
+      "id": 2
     }
   ],
   "products": [
@@ -119,6 +127,160 @@
       "price": 39.99,
       "stock": 14,
       "isApproved": false
+    },
+    {
+      "id": 11,
+      "title": "Apple MacBook Pro 14 Inch Space Grey",
+      "description": "A powerful Apple laptop with a bright Retina display, long battery life and fast performance for work and creative projects.",
+      "category": "electronics",
+      "image": "https://cdn.dummyjson.com/product-images/laptops/apple-macbook-pro-14-inch-space-grey/thumbnail.webp",
+      "sellerId": 2,
+      "price": 1999.99,
+      "stock": 5,
+      "isApproved": true
+    },
+    {
+      "id": 12,
+      "title": "iPhone 13 Pro",
+      "description": "Apple smartphone with a triple camera system, ProMotion display and all-day battery life.",
+      "category": "electronics",
+      "image": "https://cdn.dummyjson.com/product-images/smartphones/iphone-13-pro/thumbnail.webp",
+      "sellerId": 2,
+      "price": 1099.99,
+      "stock": 9,
+      "isApproved": true
+    },
+    {
+      "id": 13,
+      "title": "Apple Watch Series 4 Gold",
+      "description": "A gold Apple smartwatch that tracks your fitness, heart rate and notifications right on your wrist.",
+      "category": "electronics",
+      "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-watch-series-4-gold/thumbnail.webp",
+      "sellerId": 1,
+      "price": 349.99,
+      "stock": 11,
+      "isApproved": true
+    },
+    {
+      "id": 14,
+      "title": "Beats Flex Wireless Earphones",
+      "description": "Lightweight wireless earphones with magnetic earbuds and up to 12 hours of listening time.",
+      "category": "electronics",
+      "image": "https://cdn.dummyjson.com/product-images/mobile-accessories/beats-flex-wireless-earphones/thumbnail.webp",
+      "sellerId": 2,
+      "price": 49.99,
+      "stock": 35,
+      "isApproved": true
+    },
+    {
+      "id": 15,
+      "title": "Samsung Galaxy S8",
+      "description": "A Samsung smartphone with an edge-to-edge display, water resistance and a sharp camera.",
+      "category": "electronics",
+      "image": "https://cdn.dummyjson.com/product-images/smartphones/samsung-galaxy-s8/thumbnail.webp",
+      "sellerId": 1,
+      "price": 499.99,
+      "stock": 7,
+      "isApproved": true
+    },
+    {
+      "id": 16,
+      "title": "Prada Women Bag",
+      "description": "An elegant leather handbag with a clean design, perfect for daily use or special occasions.",
+      "category": "fashion",
+      "image": "https://cdn.dummyjson.com/product-images/womens-bags/prada-women-bag/thumbnail.webp",
+      "sellerId": 2,
+      "price": 599.99,
+      "stock": 4,
+      "isApproved": true
+    },
+    {
+      "id": 17,
+      "title": "Women Handbag Black",
+      "description": "A simple black handbag with plenty of space for your everyday essentials.",
+      "category": "fashion",
+      "image": "https://cdn.dummyjson.com/product-images/womens-bags/women-handbag-black/thumbnail.webp",
+      "sellerId": 1,
+      "price": 59.99,
+      "stock": 22,
+      "isApproved": true
+    },
+    {
+      "id": 18,
+      "title": "Puma Future Rider Trainers",
+      "description": "Comfortable retro running shoes with a soft sole and colorful design.",
+      "category": "fashion",
+      "image": "https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/thumbnail.webp",
+      "sellerId": 2,
+      "price": 89.99,
+      "stock": 16,
+      "isApproved": true
+    },
+    {
+      "id": 19,
+      "title": "Rolex Cellini Date Black Dial",
+      "description": "A luxury watch with a black dial, date display and a classic leather strap.",
+      "category": "fashion",
+      "image": "https://cdn.dummyjson.com/product-images/mens-watches/rolex-cellini-date-black-dial/thumbnail.webp",
+      "sellerId": 1,
+      "price": 8999.99,
+      "stock": 2,
+      "isApproved": true
+    },
+    {
+      "id": 20,
+      "title": "Plant Pot",
+      "description": "A small ceramic plant pot that adds a natural touch to any room.",
+      "category": "home",
+      "image": "https://cdn.dummyjson.com/product-images/home-decoration/plant-pot/thumbnail.webp",
+      "sellerId": 2,
+      "price": 14.99,
+      "stock": 50,
+      "isApproved": true
+    },
+    {
+      "id": 21,
+      "title": "Family Tree Photo Frame",
+      "description": "A decorative photo frame that holds several family pictures in a tree shape.",
+      "category": "home",
+      "image": "https://cdn.dummyjson.com/product-images/home-decoration/family-tree-photo-frame/thumbnail.webp",
+      "sellerId": 1,
+      "price": 29.99,
+      "stock": 18,
+      "isApproved": true
+    },
+    {
+      "id": 22,
+      "title": "Basketball",
+      "description": "An official size basketball with a strong grip for indoor and outdoor games.",
+      "category": "sports",
+      "image": "https://cdn.dummyjson.com/product-images/sports-accessories/basketball/thumbnail.webp",
+      "sellerId": 2,
+      "price": 24.99,
+      "stock": 40,
+      "isApproved": true
+    },
+    {
+      "id": 23,
+      "title": "Football",
+      "description": "A durable football for training and matches on grass or turf.",
+      "category": "sports",
+      "image": "https://cdn.dummyjson.com/product-images/sports-accessories/football/thumbnail.webp",
+      "sellerId": 1,
+      "price": 19.99,
+      "stock": 45,
+      "isApproved": true
+    },
+    {
+      "id": 24,
+      "title": "Tennis Ball",
+      "description": "A pack of bright tennis balls with good bounce, made for practice and play.",
+      "category": "sports",
+      "image": "https://cdn.dummyjson.com/product-images/sports-accessories/tennis-ball/thumbnail.webp",
+      "sellerId": 2,
+      "price": 9.99,
+      "stock": 60,
+      "isApproved": true
     }
   ],
   "orders": [
