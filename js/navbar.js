@@ -1,37 +1,40 @@
-// ================= Who is logged in? (null = guest) =================
-
 const user = JSON.parse(localStorage.getItem("user"));
 
 const guestLinks = document.getElementById("guestLinks");
 const userLinks = document.getElementById("userLinks");
 
-// ================= Logged in → show the user menu =================
+// ================= Show user menu if logged in =================
 
-if (user) {
+if(user)
+{
   guestLinks.hidden = true;
   userLinks.hidden = false;
 
   document.getElementById("userName").textContent = user.name;
 
   const startSellingLink = document.getElementById("startSellingLink");
-  if (startSellingLink) {
+  if(startSellingLink)
+  {
     startSellingLink.href = "html/add-product.html";
   }
 }
 
-// ================= Close the user menu when clicking outside it =================
+// ================= Close the menu when I click outside it =================
 
 const userMenu = document.getElementById("userMenu");
 
-document.addEventListener("click", (e) => {
-  if (!userMenu.contains(e.target)) {
+document.addEventListener("click", function(e)
+{
+  if(!userMenu.contains(e.target))
+  {
     userMenu.open = false;
   }
 });
 
-// ================= Logout: forget the user, then go to the home page =================
+// ================= Logout =================
 
-document.getElementById("logoutBtn").addEventListener("click", () => {
+document.getElementById("logoutBtn").addEventListener("click", function()
+{
   localStorage.removeItem("accessToken");
   localStorage.removeItem("user");
   window.location.href = document.getElementById("homeLink").href;

@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Product · Souqly</title>
 
-    <!-- ================= Font, icons, Tailwind (css/output.css) and tab icon ================= -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -21,13 +20,12 @@
     <!-- ================= Navbar ================= -->
     <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/80 backdrop-blur">
       <nav class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
-        <!-- ================= Logo (navbar.js also goes to this link after logout) ================= -->
         <a id="homeLink" href="../index.html" class="flex items-center gap-2">
           <img src="../assets/images/logo.svg" alt="Souqly logo" width="32" height="32" class="size-8" />
           <span class="text-lg font-bold">Souqly</span>
         </a>
 
-        <!-- ================= Guest buttons (navbar.js hides them after login) ================= -->
+        <!-- ================= Guest buttons ================= -->
         <div id="guestLinks" class="ml-auto flex items-center gap-2">
           <a
             href="login.html"
@@ -41,7 +39,7 @@
           >
         </div>
 
-        <!-- ================= Logged-in user (hidden until navbar.js shows it) ================= -->
+        <!-- ================= User menu ================= -->
         <div id="userLinks" class="ml-auto flex items-center gap-2" hidden>
           <a
             href="add-product.html"
@@ -51,7 +49,6 @@
             Sell a product
           </a>
 
-          <!-- ================= User menu (details opens and closes without JS) ================= -->
           <details id="userMenu" class="relative">
             <summary class="flex cursor-pointer list-none items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-100">
               <i class="bi bi-person-circle text-primary"></i>
@@ -77,7 +74,6 @@
 
     <!-- ================= Product page ================= -->
     <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
-      <!-- ================= Breadcrumb: Home > category > title ================= -->
       <div class="mb-6 flex items-center gap-2 text-sm text-slate-500">
         <a href="../index.html" class="hover:text-slate-800">Home</a>
         <i class="bi bi-chevron-right text-xs"></i>
@@ -86,10 +82,9 @@
         <span id="breadcrumbTitle" class="text-slate-800"></span>
       </div>
 
-      <!-- ================= Page error (product not found) ================= -->
       <p id="pageError" class="rounded-xl border border-red-200 bg-red-100 p-4 text-center text-sm font-medium text-red-600" hidden></p>
 
-      <!-- ================= Product details (filled by product.js) ================= -->
+      <!-- ================= Product details ================= -->
       <div id="productDetails" class="grid gap-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:grid-cols-2" hidden>
         <img id="productImage" src="" alt="" class="aspect-square w-full rounded-xl bg-slate-100 object-cover" />
 
@@ -109,7 +104,7 @@
 
           <p id="productDescription" class="mt-4 text-slate-600"></p>
 
-          <!-- ================= Quantity and Buy now ================= -->
+          <!-- ================= Quantity and buy ================= -->
           <div class="mt-6 flex items-center gap-3">
             <label for="quantity" class="text-sm font-medium">Quantity</label>
             <input
@@ -134,7 +129,7 @@
       </div>
     </main>
 
-    <!-- ================= Checkout dialog (mock payment) ================= -->
+    <!-- ================= Checkout dialog ================= -->
     <dialog id="checkoutDialog" class="m-auto w-full max-w-md rounded-2xl bg-white p-0 shadow-xl backdrop:bg-slate-900/40">
       <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
         <h2 class="font-semibold">Checkout confirmation</h2>
@@ -198,7 +193,6 @@
       </div>
     </footer>
 
-    <!-- ================= Scripts ================= -->
     <script type="module" src="../js/navbar.js"></script>
     <script type="module" src="../js/product.js"></script>
   </body>

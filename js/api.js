@@ -1,59 +1,59 @@
-// ================= Backend address (json-server) =================
-
 const API_URL = "http://localhost:3000";
 
-// ================= Register: POST /users =================
+// ================= Register new user =================
 
 export function addUser(name, email, password)
 {
   return fetch(`${API_URL}/users`,
     {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      name,
-      email,
-      password,
-      role: "user",
-      isActive: true
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name,
+        email,
+        password,
+        role: "user",
+        isActive: true
+      })
     })
-  }).then(function(response)
+  .then(function(response)
   {
     if(!response.ok)
-      {
-         const error = new Error(`Failed to add user: ${response.status}`);
-         error.status = response.status;
-         throw error;
-      }
+    {
+      const error = new Error(`Failed to add user: ${response.status}`);
+      error.status = response.status;
+      throw error;
+    }
     return response.json();
   });
 }
 
-// ================= Login: POST /login → { accessToken, user } =================
+// ================= Login =================
 
 export function loginUser(email, password)
 {
   return fetch(`${API_URL}/login`,
     {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      email,
-      password
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email,
+        password
+      })
     })
-  }).then(function(response)
+  .then(function(response)
   {
     if(!response.ok)
-      {
-         const error = new Error(`Failed to login: ${response.status}`);
-         error.status = response.status;
-         throw error;
-      }
+    {
+      const error = new Error(`Failed to login: ${response.status}`);
+      error.status = response.status;
+      throw error;
+    }
     return response.json();
   });
 }
 
-// ================= Get all users: GET /users =================
+// ================= Get all users =================
 
 export function getUsers()
 {
@@ -67,7 +67,7 @@ export function getUsers()
   });
 }
 
-// ================= Get one user: GET /users/:id =================
+// ================= Get user by id =================
 
 export function getUser(id)
 {
@@ -81,21 +81,20 @@ export function getUser(id)
   });
 }
 
-// ================= Home products: approved only, filtered by the backend =================
+// ================= Get approved products for the home page =================
 
 export function getProducts(filters = {})
 {
   const params = new URLSearchParams();
   params.append("isApproved", "true");
 
-  // ================= q = search text, price_gte = min price, price_lte = max price =================
-  if (filters.category) params.append("category", filters.category);
-  if (filters.search)   params.append("q", filters.search);
-  if (filters.minPrice) params.append("price_gte", filters.minPrice);
-  if (filters.maxPrice) params.append("price_lte", filters.maxPrice);
+  // ================= Add only the filters the user used =================
+  if(filters.category) params.append("category", filters.category);
+  if(filters.search)   params.append("q", filters.search);
+  if(filters.minPrice) params.append("price_gte", filters.minPrice);
+  if(filters.maxPrice) params.append("price_lte", filters.maxPrice);
 
-  // ================= _sort = sort by which field, _order = asc or desc =================
-  if (filters.order)
+  if(filters.order)
   {
     params.append("_sort", "price");
     params.append("_order", filters.order);
@@ -111,7 +110,7 @@ export function getProducts(filters = {})
   });
 }
 
-// ================= Get one product: GET /products/:id =================
+// ================= Get product by id =================
 
 export function getProduct(id)
 {
@@ -125,7 +124,7 @@ export function getProduct(id)
   });
 }
 
-// ================= My products: all products of one seller, newest first =================
+// ================= Get the products of one seller =================
 
 export function getSellerProducts(sellerId)
 {
@@ -139,16 +138,17 @@ export function getSellerProducts(sellerId)
   });
 }
 
-// ================= Add a product: POST /products =================
+// ================= Add new product =================
 
 export function addProduct(product)
 {
   return fetch(`${API_URL}/products`,
     {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(product)
-  }).then(function(response)
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(product)
+    })
+  .then(function(response)
   {
     if(!response.ok)
       throw new Error(`Failed to add product: ${response.status}`);
@@ -157,16 +157,17 @@ export function addProduct(product)
   });
 }
 
-// ================= Edit a product: PATCH sends only the changed fields =================
+// ================= Update product =================
 
 export function updateProduct(id, changes)
 {
   return fetch(`${API_URL}/products/${id}`,
     {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(changes)
-  }).then(function(response)
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(changes)
+    })
+  .then(function(response)
   {
     if(!response.ok)
       throw new Error(`Failed to update product: ${response.status}`);
@@ -175,16 +176,17 @@ export function updateProduct(id, changes)
   });
 }
 
-// ================= Place an order: POST /orders =================
+// ================= Add new order =================
 
 export function addOrder(order)
 {
   return fetch(`${API_URL}/orders`,
     {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(order)
-  }).then(function(response)
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(order)
+    })
+  .then(function(response)
   {
     if(!response.ok)
       throw new Error(`Failed to add order: ${response.status}`);
@@ -193,16 +195,17 @@ export function addOrder(order)
   });
 }
 
-// ================= Admin: ban or unban a user (PATCH isActive) =================
+// ================= Update user (admin uses it to ban) =================
 
 export function updateUser(id, changes)
 {
   return fetch(`${API_URL}/users/${id}`,
     {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(changes)
-  }).then(function(response)
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(changes)
+    })
+  .then(function(response)
   {
     if(!response.ok)
       throw new Error(`Failed to update user: ${response.status}`);
@@ -211,12 +214,12 @@ export function updateUser(id, changes)
   });
 }
 
-// ================= Admin: all products, or only approved / pending =================
+// ================= Get all products for the admin =================
 
 export function getAllProducts(isApproved)
 {
   const params = new URLSearchParams({ _sort: "id", _order: "desc" });
-  if (isApproved) params.append("isApproved", isApproved);
+  if(isApproved) params.append("isApproved", isApproved);
 
   return fetch(`${API_URL}/products?${params}`)
   .then(function(response)
@@ -228,7 +231,7 @@ export function getAllProducts(isApproved)
   });
 }
 
-// ================= Admin: delete a product (json-server deletes its orders too) =================
+// ================= Delete product (its orders are deleted too) =================
 
 export function deleteProduct(id)
 {
@@ -242,7 +245,7 @@ export function deleteProduct(id)
   });
 }
 
-// ================= Admin: all orders, each with its product and buyer (_expand) =================
+// ================= Get all orders for the admin =================
 
 export function getAllOrders()
 {
@@ -256,7 +259,7 @@ export function getAllOrders()
   });
 }
 
-// ================= Seller: orders of one product, each with its buyer (_expand=user) =================
+// ================= Get the orders of one product with the buyer =================
 
 export function getProductOrders(productId)
 {
@@ -270,7 +273,7 @@ export function getProductOrders(productId)
   });
 }
 
-// ================= Buyer: my orders, each with its product (_expand=product) =================
+// ================= Get the orders of one user with the product =================
 
 export function getUserOrders(userId)
 {

@@ -1,6 +1,6 @@
 import { getProduct, getProductOrders } from "./api.js";
 
-// ================= Page elements and logged-in user =================
+// ================= Page elements =================
 
 const productCard = document.getElementById("productCard");
 const ordersTable = document.getElementById("ordersTable");
@@ -9,21 +9,21 @@ const pageMessage = document.getElementById("pageMessage");
 
 const user = JSON.parse(localStorage.getItem("user"));
 
-// ================= Which product? (the id in the URL) =================
-
 const params = new URLSearchParams(window.location.search);
 const productId = params.get("id");
 
-// ================= Message instead of the table (empty or error) =================
+// ================= Show message =================
 
-function showMessage(message) {
+function showMessage(message)
+{
   pageMessage.textContent = message;
   pageMessage.hidden = false;
 }
 
-// ================= Show the product card =================
+// ================= Show product =================
 
-function renderProduct(product) {
+function renderProduct(product)
+{
   document.getElementById("productImage").src = product.image;
   document.getElementById("productTitle").textContent = product.title;
   document.getElementById("productPrice").textContent = `$${product.price}`;
@@ -33,9 +33,10 @@ function renderProduct(product) {
   productCard.hidden = false;
 }
 
-// ================= Build one table row =================
+// ================= Create table row =================
 
-function createRow(order) {
+function createRow(order)
+{
   const buyerName = order.user ? order.user.name : "Unknown buyer";
 
   return `
@@ -48,23 +49,27 @@ function createRow(order) {
   `;
 }
 
-// ================= Show all the orders =================
+// ================= Show orders =================
 
-function renderOrders(orders) {
-  if (orders.length === 0) {
+function renderOrders(orders)
+{
+  if(orders.length === 0)
+  {
     showMessage("No orders for this product yet.");
     return;
   }
 
-  ordersBody.innerHTML = orders.map((order) => {
+  ordersBody.innerHTML = orders.map(function(order)
+  {
     return createRow(order);
   }).join("");
 
-  // ================= Summary: total units and revenue =================
+  // ================= Total units and money =================
   let totalUnits = 0;
   let totalRevenue = 0;
 
-  orders.forEach((order) => {
+  orders.forEach(function(order)
+  {
     totalUnits += order.quantity;
     totalRevenue += order.totalAmount;
   });
@@ -75,35 +80,46 @@ function renderOrders(orders) {
   ordersTable.hidden = false;
 }
 
-// ================= Get the orders from the backend =================
+// ================= Get orders =================
 
-function loadOrders() {
+function loadOrders()
+{
   getProductOrders(productId)
-    .then((orders) => {
+    .then(function(orders)
+    {
       renderOrders(orders);
     })
-    .catch((error) => {
+    .catch(function(error)
+    {
       showMessage("Could not load the orders. Please try again later.");
     });
 }
 
-// ================= First load: only the seller of this product can see its orders =================
+// ================= Start: only the seller can see the orders =================
 
-if (!user) {
+if(!user)
+{
   window.location.href = "login.html";
-} else if (!productId) {
+}
+else if(!productId)
+{
   showMessage("No product selected.");
-} else {
+}
+else
+{
   getProduct(productId)
-    .then((product) => {
-      if (product.sellerId !== user.id) {
+    .then(function(product)
+    {
+      if(product.sellerId !== user.id)
+      {
         showMessage("You can only see the orders of your own products.");
         return;
       }
       renderProduct(product);
       loadOrders();
     })
-    .catch((error) => {
+    .catch(function(error)
+    {
       showMessage("Product not found.");
     });
 }

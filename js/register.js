@@ -6,9 +6,10 @@ const form = document.getElementById("registerForm");
 const confirmPasswordError = document.getElementById("confirmPasswordError");
 const emailError = document.getElementById("emailError");
 
-// ================= Submit the register form =================
+// ================= Register form =================
 
-form.addEventListener("submit", function (e) {
+form.addEventListener("submit", function(e)
+{
   e.preventDefault();
 
   const name = document.getElementById("name").value.trim();
@@ -16,18 +17,18 @@ form.addEventListener("submit", function (e) {
   const password = document.getElementById("password").value;
   const confirmPassword = document.getElementById("confirmPassword").value;
 
-  // ================= Clear the old errors =================
   confirmPasswordError.textContent = "";
   confirmPasswordError.hidden = true;
   emailError.textContent = "";
   emailError.hidden = true;
 
-  // ================= The two passwords must match =================
-  if (password !== confirmPassword) {
+  // ================= Check passwords match =================
+  if(password !== confirmPassword)
+  {
     confirmPasswordError.textContent = "Passwords do not match.";
     confirmPasswordError.hidden = false;
 
-    // ================= Replay the shake (offsetWidth makes the browser notice the removal) =================
+    // ================= offsetWidth restarts the shake animation =================
     confirmPasswordError.classList.remove("animate-shake");
     void confirmPasswordError.offsetWidth;
     confirmPasswordError.classList.add("animate-shake");
@@ -35,16 +36,20 @@ form.addEventListener("submit", function (e) {
     return;
   }
 
-  // ================= Create the account, then go to login =================
+  // ================= Create the account =================
   addUser(name, email, password)
-    .then(function (data) {
+    .then(function(data)
+    {
       window.location.href = "login.html?registered=true";
     })
-    .catch(function (error) {
-      // ================= 400 = the email is already used =================
-      if (error.status === 400) {
+    .catch(function(error)
+    {
+      if(error.status === 400)
+      {
         emailError.textContent = "This email is already registered.";
-      } else {
+      }
+      else
+      {
         emailError.textContent = "Something went wrong. Please try again.";
       }
       emailError.hidden = false;

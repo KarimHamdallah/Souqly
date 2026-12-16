@@ -13,35 +13,34 @@ const imageInput = document.getElementById("image");
 const imagePreview = document.getElementById("imagePreview");
 const saveBtn = document.getElementById("saveBtn");
 
-// ================= Logged-in user =================
-
 const user = JSON.parse(localStorage.getItem("user"));
 
-// ================= Add or edit? (?id=5 in the URL = edit product 5) =================
+// ================= If there is id in the url then it is edit =================
 
 const params = new URLSearchParams(window.location.search);
 const productId = params.get("id");
 
 let imageBase64 = "";
 
-// ================= Show an error above the form =================
-
-function showError(message) {
+function showError(message)
+{
   formError.textContent = message;
   formError.hidden = false;
 }
 
-// ================= Image → Base64 text, with a preview (max 1 MB) =================
+// ================= Convert image to Base64 =================
 
 const MAX_IMAGE_SIZE = 1024 * 1024;
 
-imageInput.addEventListener("change", () => {
+imageInput.addEventListener("change", function()
+{
   const file = imageInput.files[0];
-  if (!file) return;
+  if(!file) return;
 
   formError.hidden = true;
 
-  if (file.size > MAX_IMAGE_SIZE) {
+  if(file.size > MAX_IMAGE_SIZE)
+  {
     showError("The image must be smaller than 1 MB.");
     imageInput.value = "";
     return;
@@ -49,7 +48,8 @@ imageInput.addEventListener("change", () => {
 
   const reader = new FileReader();
 
-  reader.addEventListener("load", () => {
+  reader.addEventListener("load", function()
+  {
     imageBase64 = reader.result;
     imagePreview.src = imageBase64;
     imagePreview.hidden = false;
@@ -58,9 +58,10 @@ imageInput.addEventListener("change", () => {
   reader.readAsDataURL(file);
 });
 
-// ================= Edit mode: fill the form with the old data =================
+// ================= Fill the form for edit =================
 
-function fillForm(product) {
+function fillForm(product)
+{
   document.title = "Edit product · Souqly";
   document.getElementById("pageTitle").textContent = "Edit product";
   document.getElementById("approvalNote").hidden = true;
@@ -79,19 +80,22 @@ function fillForm(product) {
   form.hidden = false;
 }
 
-// ================= Edit → PATCH, add → POST (waits for admin approval) =================
+// ================= Save product (add or edit) =================
 
-function saveProduct(product) {
-  if (productId) {
+function saveProduct(product)
+{
+  if(productId)
+  {
     return updateProduct(productId, product);
   }
 
   return addProduct({ ...product, sellerId: user.id, isApproved: false });
 }
 
-// ================= Submit: collect the form, save, then go to My products =================
+// ================= Submit form =================
 
-form.addEventListener("submit", (e) => {
+form.addEventListener("submit", function(e)
+{
   e.preventDefault();
   formError.hidden = true;
 
@@ -104,7 +108,8 @@ form.addEventListener("submit", (e) => {
     image: imageBase64,
   };
 
-  if (!product.title || !product.description) {
+  if(!product.title || !product.description)
+  {
     showError("Title and description can't be empty.");
     return;
   }
@@ -112,31 +117,41 @@ form.addEventListener("submit", (e) => {
   saveBtn.disabled = true;
 
   saveProduct(product)
-    .then((savedProduct) => {
+    .then(function(savedProduct)
+    {
       window.location.href = "my-products.html?saved=true";
     })
-    .catch((error) => {
+    .catch(function(error)
+    {
       showError("Could not save the product. Please try again.");
       saveBtn.disabled = false;
     });
 });
 
-// ================= First load: login needed, and you edit only your own products =================
+// ================= Start =================
 
-if (!user) {
+if(!user)
+{
   window.location.href = "login.html";
-} else if (productId) {
+}
+else if(productId)
+{
   getProduct(productId)
-    .then((product) => {
-      if (product.sellerId !== user.id) {
+    .then(function(product)
+    {
+      if(product.sellerId !== user.id)
+      {
         showError("You can only edit your own products.");
         return;
       }
       fillForm(product);
     })
-    .catch((error) => {
+    .catch(function(error)
+    {
       showError("Product not found.");
     });
-} else {
+}
+else
+{
   form.hidden = false;
 }

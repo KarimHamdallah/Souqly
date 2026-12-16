@@ -1,42 +1,41 @@
 import { getUsers, updateUser, getAllProducts, updateProduct, deleteProduct, getAllOrders } from "./api.js";
 
-// ================= Logged-in user and page error =================
-
 const user = JSON.parse(localStorage.getItem("user"));
 
 const adminError = document.getElementById("adminError");
 
-// ================= Tailwind classes shared by all badges and buttons =================
+// ================= Shared classes =================
 
 const badge = "rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap";
 const actionButton = "cursor-pointer rounded-lg border px-3 py-1.5 font-medium";
 
-// ================= Show an error above the section =================
-
-function showError(message) {
+function showError(message)
+{
   adminError.textContent = message;
   adminError.hidden = false;
 }
 
-// ================= Users: Ban / Unban button (none for admins) =================
+// ================= Users =================
 
 const usersBody = document.getElementById("usersBody");
 
-function createUserAction(account) {
-  if (account.role === "admin") {
+function createUserAction(account)
+{
+  if(account.role === "admin")
+  {
     return "-";
   }
 
-  if (account.isActive) {
+  if(account.isActive)
+  {
     return `<button data-action="ban" data-id="${account.id}" class="${actionButton} border-red-300 text-red-600 hover:bg-red-50">Ban</button>`;
   }
 
   return `<button data-action="unban" data-id="${account.id}" class="${actionButton} border-green-300 text-green-700 hover:bg-green-50">Unban</button>`;
 }
 
-// ================= Users: build one table row =================
-
-function createUserRow(account) {
+function createUserRow(account)
+{
   const status = account.isActive
     ? `<span class="${badge} bg-green-100 text-green-700">Active</span>`
     : `<span class="${badge} bg-red-100 text-red-600">Banned</span>`;
@@ -52,47 +51,53 @@ function createUserRow(account) {
   `;
 }
 
-// ================= Users: get them and show them =================
+// ================= Get users =================
 
-function loadUsers() {
+function loadUsers()
+{
   getUsers()
-    .then((users) => {
-      usersBody.innerHTML = users.map((account) => {
+    .then(function(users)
+    {
+      usersBody.innerHTML = users.map(function(account)
+      {
         return createUserRow(account);
       }).join("");
     })
-    .catch((error) => {
+    .catch(function(error)
+    {
       showError("Could not load the users. Please try again later.");
     });
 }
 
-// ================= Users: ban or unban (one listener for all the buttons) =================
+// ================= Ban and unban =================
 
-usersBody.addEventListener("click", (e) => {
+usersBody.addEventListener("click", function(e)
+{
   const button = e.target.closest("button");
-  if (!button) return;
+  if(!button) return;
 
   const isActive = button.dataset.action === "unban";
 
   updateUser(button.dataset.id, { isActive: isActive })
-    .then((updatedUser) => {
+    .then(function(updatedUser)
+    {
       loadUsers();
     })
-    .catch((error) => {
+    .catch(function(error)
+    {
       showError("Could not update the user. Please try again.");
     });
 });
 
-// ================= Products: elements and seller names ({ sellerId: name }) =================
+// ================= Products =================
 
 const productsBody = document.getElementById("productsBody");
 const statusFilter = document.getElementById("statusFilter");
 
 const sellerNames = {};
 
-// ================= Products: build one table row =================
-
-function createProductRow(product) {
+function createProductRow(product)
+{
   const status = product.isApproved
     ? `<span class="${badge} bg-green-100 text-green-700">Approved</span>`
     : `<span class="${badge} bg-amber-100 text-amber-700">Pending</span>`;
@@ -123,52 +128,63 @@ function createProductRow(product) {
   `;
 }
 
-// ================= Products: show all the rows =================
+// ================= Show products =================
 
-function renderProducts(products) {
-  if (products.length === 0) {
+function renderProducts(products)
+{
+  if(products.length === 0)
+  {
     productsBody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-slate-500">No products here.</td></tr>`;
     return;
   }
 
-  productsBody.innerHTML = products.map((product) => {
+  productsBody.innerHTML = products.map(function(product)
+  {
     return createProductRow(product);
   }).join("");
 }
 
-// ================= Products: get the seller names, then the products =================
+// ================= Get seller names then products =================
 
-function loadProducts() {
+function loadProducts()
+{
   getUsers()
-    .then((users) => {
-      users.forEach((account) => {
+    .then(function(users)
+    {
+      users.forEach(function(account)
+      {
         sellerNames[account.id] = account.name;
       });
       return getAllProducts(statusFilter.value);
     })
-    .then((products) => {
+    .then(function(products)
+    {
       renderProducts(products);
     })
-    .catch((error) => {
+    .catch(function(error)
+    {
       showError("Could not load the products. Please try again later.");
     });
 }
 
-// ================= Products: filter by approved / pending =================
+// ================= Status filter =================
 
-statusFilter.addEventListener("change", () => {
+statusFilter.addEventListener("change", function()
+{
   loadProducts();
 });
 
-// ================= Products: approve, reject or delete =================
+// ================= Approve, reject and delete buttons =================
 
-productsBody.addEventListener("click", (e) => {
+productsBody.addEventListener("click", function(e)
+{
   const button = e.target.closest("button");
-  if (!button) return;
+  if(!button) return;
 
   const productId = button.dataset.id;
 
-  if (button.dataset.action === "delete") {
+  if(button.dataset.action === "delete")
+  {
     const title = button.closest("tr").querySelector(".product-title").textContent;
     openDeleteDialog(productId, title);
     return;
@@ -177,53 +193,55 @@ productsBody.addEventListener("click", (e) => {
   const isApproved = button.dataset.action === "approve";
 
   updateProduct(productId, { isApproved: isApproved })
-    .then((updatedProduct) => {
+    .then(function(updatedProduct)
+    {
       loadProducts();
     })
-    .catch((error) => {
+    .catch(function(error)
+    {
       showError("Could not update the product. Please try again.");
     });
 });
 
-// ================= Delete: ask for confirmation first =================
+// ================= Delete dialog =================
 
 const deleteDialog = document.getElementById("deleteDialog");
 
 let productToDelete = null;
 
-function openDeleteDialog(productId, title) {
+function openDeleteDialog(productId, title)
+{
   productToDelete = productId;
   document.getElementById("deleteTitle").textContent = title;
   deleteDialog.showModal();
 }
 
-// ================= Delete: cancel =================
-
-document.getElementById("cancelDeleteBtn").addEventListener("click", () => {
+document.getElementById("cancelDeleteBtn").addEventListener("click", function()
+{
   deleteDialog.close();
 });
 
-// ================= Delete: confirm =================
-
-document.getElementById("confirmDeleteBtn").addEventListener("click", () => {
+document.getElementById("confirmDeleteBtn").addEventListener("click", function()
+{
   deleteDialog.close();
 
   deleteProduct(productToDelete)
-    .then(() => {
+    .then(function()
+    {
       loadProducts();
     })
-    .catch((error) => {
+    .catch(function(error)
+    {
       showError("Could not delete the product. Please try again.");
     });
 });
 
-// ================= Orders: table body =================
+// ================= Orders =================
 
 const ordersBody = document.getElementById("ordersBody");
 
-// ================= Orders: date text → Dec 16, 2026 =================
-
-function formatDate(date) {
+function formatDate(date)
+{
   return new Date(date).toLocaleDateString("en-US", {
     day: "numeric",
     month: "short",
@@ -231,9 +249,8 @@ function formatDate(date) {
   });
 }
 
-// ================= Orders: build one table row =================
-
-function createOrderRow(order) {
+function createOrderRow(order)
+{
   return `
     <tr class="border-t border-slate-200">
       <td class="px-4 py-3 text-slate-500">#${order.id}</td>
@@ -246,39 +263,47 @@ function createOrderRow(order) {
   `;
 }
 
-// ================= Orders: show all the rows =================
+// ================= Show orders =================
 
-function renderOrders(orders) {
-  if (orders.length === 0) {
+function renderOrders(orders)
+{
+  if(orders.length === 0)
+  {
     ordersBody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-slate-500">No orders yet.</td></tr>`;
     return;
   }
 
-  ordersBody.innerHTML = orders.map((order) => {
+  ordersBody.innerHTML = orders.map(function(order)
+  {
     return createOrderRow(order);
   }).join("");
 }
 
-// ================= Orders: get them and show them =================
+// ================= Get orders =================
 
-function loadOrders() {
+function loadOrders()
+{
   getAllOrders()
-    .then((orders) => {
+    .then(function(orders)
+    {
       renderOrders(orders);
     })
-    .catch((error) => {
+    .catch(function(error)
+    {
       showError("Could not load the orders. Please try again later.");
     });
 }
 
-// ================= Sidebar: show one section, hide the others, load its data =================
+// ================= Sidebar: show one section and hide the others =================
 
 const sectionButtons = document.querySelectorAll("[data-section]");
 
-function showSection(name) {
+function showSection(name)
+{
   adminError.hidden = true;
 
-  sectionButtons.forEach((button) => {
+  sectionButtons.forEach(function(button)
+  {
     const isActive = button.dataset.section === name;
     button.classList.toggle("bg-primary/10", isActive);
     button.classList.toggle("text-primary", isActive);
@@ -288,33 +313,39 @@ function showSection(name) {
   document.getElementById("productsSection").hidden = name !== "products";
   document.getElementById("ordersSection").hidden = name !== "orders";
 
-  if (name === "users") loadUsers();
-  if (name === "products") loadProducts();
-  if (name === "orders") loadOrders();
+  if(name === "users") loadUsers();
+  if(name === "products") loadProducts();
+  if(name === "orders") loadOrders();
 }
 
-// ================= Sidebar: click → open its section =================
-
-sectionButtons.forEach((button) => {
-  button.addEventListener("click", () => {
+sectionButtons.forEach(function(button)
+{
+  button.addEventListener("click", function()
+  {
     showSection(button.dataset.section);
   });
 });
 
 // ================= Logout =================
 
-document.getElementById("logoutBtn").addEventListener("click", () => {
+document.getElementById("logoutBtn").addEventListener("click", function()
+{
   localStorage.removeItem("accessToken");
   localStorage.removeItem("user");
   window.location.href = "login.html";
 });
 
-// ================= First load: admins only =================
+// ================= Start: only admin can open this page =================
 
-if (!user) {
+if(!user)
+{
   window.location.href = "login.html";
-} else if (user.role !== "admin") {
+}
+else if(user.role !== "admin")
+{
   window.location.href = "../index.html";
-} else {
+}
+else
+{
   showSection("users");
 }

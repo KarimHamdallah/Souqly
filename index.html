@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Souqly · Buy and sell anything</title>
 
-    <!-- ================= Font, icons, Tailwind (css/output.css) and tab icon ================= -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -27,13 +26,12 @@
     <!-- ================= Navbar ================= -->
     <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/80 backdrop-blur">
       <nav class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
-        <!-- ================= Logo (navbar.js also goes to this link after logout) ================= -->
         <a id="homeLink" href="index.html" class="flex items-center gap-2">
           <img src="assets/images/logo.svg" alt="Souqly logo" width="32" height="32" class="size-8" />
           <span class="text-lg font-bold">Souqly</span>
         </a>
 
-        <!-- ================= Search (hidden on small screens) ================= -->
+        <!-- ================= Search ================= -->
         <div class="relative mx-auto hidden w-full max-w-md md:block">
           <i class="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-sm text-slate-400"></i>
           <input
@@ -44,7 +42,7 @@
           />
         </div>
 
-        <!-- ================= Guest buttons (navbar.js hides them after login) ================= -->
+        <!-- ================= Guest buttons ================= -->
         <div id="guestLinks" class="ml-auto flex items-center gap-2">
           <a
             href="html/login.html"
@@ -58,7 +56,7 @@
           >
         </div>
 
-        <!-- ================= Logged-in user (hidden until navbar.js shows it) ================= -->
+        <!-- ================= User menu ================= -->
         <div id="userLinks" class="ml-auto flex items-center gap-2" hidden>
           <a
             href="html/add-product.html"
@@ -68,7 +66,6 @@
             Sell a product
           </a>
 
-          <!-- ================= User menu (details opens and closes without JS) ================= -->
           <details id="userMenu" class="relative">
             <summary class="flex cursor-pointer list-none items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-100">
               <i class="bi bi-person-circle text-primary"></i>
@@ -121,10 +118,10 @@
 
       <!-- ================= Products ================= -->
       <section id="products" class="mx-auto max-w-6xl px-4 py-10">
-        <!-- ================= Category buttons (built by home.js) ================= -->
+        <!-- ================= Categories ================= -->
         <div id="categoryFilter" class="flex flex-wrap gap-2"></div>
 
-        <!-- ================= Products count, price filter and sort ================= -->
+        <!-- ================= Price filter and sort ================= -->
         <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
           <p id="productsCount" class="text-sm text-slate-500">Showing 0 products</p>
 
@@ -156,7 +153,7 @@
           </div>
         </div>
 
-        <!-- ================= Product cards (home.js replaces this example card) ================= -->
+        <!-- ================= Product cards ================= -->
         <div id="productsGrid" class="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           <div class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
             <img
@@ -190,7 +187,6 @@
       </div>
     </footer>
 
-    <!-- ================= Scripts ================= -->
     <script type="module" src="js/navbar.js"></script>
     <script type="module" src="js/home.js"></script>
   </body>

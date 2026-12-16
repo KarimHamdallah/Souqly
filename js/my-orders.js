@@ -1,6 +1,6 @@
 import { getUserOrders } from "./api.js";
 
-// ================= Page elements and logged-in user =================
+// ================= Page elements =================
 
 const ordersTable = document.getElementById("ordersTable");
 const ordersBody = document.getElementById("ordersBody");
@@ -8,10 +8,12 @@ const pageMessage = document.getElementById("pageMessage");
 
 const user = JSON.parse(localStorage.getItem("user"));
 
-// ================= Product image and title (the product may be deleted) =================
+// ================= Product image and title =================
 
-function createProductCell(product) {
-  if (!product) {
+function createProductCell(product)
+{
+  if(!product)
+  {
     return `<span class="text-slate-400">Product no longer available</span>`;
   }
 
@@ -23,9 +25,10 @@ function createProductCell(product) {
   `;
 }
 
-// ================= Date text → Dec 16, 2026 =================
+// ================= Date format =================
 
-function formatDate(date) {
+function formatDate(date)
+{
   return new Date(date).toLocaleDateString("en-US", {
     day: "numeric",
     month: "short",
@@ -33,9 +36,10 @@ function formatDate(date) {
   });
 }
 
-// ================= Build one table row =================
+// ================= Create table row =================
 
-function createRow(order) {
+function createRow(order)
+{
   return `
     <tr class="border-t border-slate-200">
       <td class="px-4 py-3 text-slate-500">#${order.id}</td>
@@ -47,38 +51,47 @@ function createRow(order) {
   `;
 }
 
-// ================= Show all the orders =================
+// ================= Show orders =================
 
-function renderOrders(orders) {
-  if (orders.length === 0) {
+function renderOrders(orders)
+{
+  if(orders.length === 0)
+  {
     showMessage("You have no orders yet.");
     return;
   }
 
-  ordersBody.innerHTML = orders.map((order) => {
+  ordersBody.innerHTML = orders.map(function(order)
+  {
     return createRow(order);
   }).join("");
 
   ordersTable.hidden = false;
 }
 
-// ================= Message instead of the table (empty or error) =================
+// ================= Show message =================
 
-function showMessage(message) {
+function showMessage(message)
+{
   pageMessage.textContent = message;
   pageMessage.hidden = false;
 }
 
-// ================= First load: guests go to login, users see their orders =================
+// ================= Start =================
 
-if (!user) {
+if(!user)
+{
   window.location.href = "login.html";
-} else {
+}
+else
+{
   getUserOrders(user.id)
-    .then((orders) => {
+    .then(function(orders)
+    {
       renderOrders(orders);
     })
-    .catch((error) => {
+    .catch(function(error)
+    {
       showMessage("Could not load your orders. Please try again later.");
     });
 }

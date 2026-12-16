@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Admin · Souqly</title>
 
-    <!-- ================= Font, icons, Tailwind (css/output.css) and tab icon ================= -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -26,7 +25,6 @@
         <span class="ml-auto rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">Admin</span>
       </div>
 
-      <!-- ================= Sections and logout (data-section is read by admin.js) ================= -->
       <nav class="flex gap-1 overflow-x-auto p-3 md:flex-col">
         <button data-section="users" class="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium hover:bg-slate-100">
           <i class="bi bi-people"></i> Users
@@ -43,7 +41,6 @@
       </nav>
     </aside>
 
-    <!-- ================= Content: one section is shown at a time ================= -->
     <main class="min-w-0 flex-1 p-4 md:p-8">
       <p id="adminError" class="mb-6 rounded-xl border border-red-200 bg-red-100 p-3 text-center text-sm font-medium text-red-600" hidden></p>
 
@@ -73,7 +70,6 @@
         <h1 class="text-2xl font-bold">Products</h1>
         <p class="mt-1 text-sm text-slate-500">Review seller submissions, approve listings, or remove policy violations.</p>
 
-        <!-- ================= Filter by status ================= -->
         <select id="statusFilter" class="mt-6 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-primary focus:outline-none">
           <option value="">All products</option>
           <option value="false">Pending</option>
@@ -133,7 +129,6 @@
       </div>
     </dialog>
 
-    <!-- ================= Scripts ================= -->
     <script type="module" src="../js/admin.js"></script>
   </body>
 </html>

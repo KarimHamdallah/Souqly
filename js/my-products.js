@@ -1,6 +1,6 @@
 import { getSellerProducts } from "./api.js";
 
-// ================= Page elements and logged-in user =================
+// ================= Page elements =================
 
 const productsTable = document.getElementById("productsTable");
 const productsBody = document.getElementById("productsBody");
@@ -8,19 +8,22 @@ const pageMessage = document.getElementById("pageMessage");
 
 const user = JSON.parse(localStorage.getItem("user"));
 
-// ================= Approved / Pending badge =================
+// ================= Product status =================
 
-function createStatus(isApproved) {
-  if (isApproved) {
+function createStatus(isApproved)
+{
+  if(isApproved)
+  {
     return `<span class="rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700">Approved</span>`;
   }
 
   return `<span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-medium whitespace-nowrap text-amber-700">Pending review</span>`;
 }
 
-// ================= Build one table row, with Edit and View orders links =================
+// ================= Create table row =================
 
-function createRow(product) {
+function createRow(product)
+{
   return `
     <tr class="border-t border-slate-200">
       <td class="px-4 py-3">
@@ -42,46 +45,56 @@ function createRow(product) {
   `;
 }
 
-// ================= Show all the products =================
+// ================= Show products =================
 
-function renderProducts(products) {
-  if (products.length === 0) {
+function renderProducts(products)
+{
+  if(products.length === 0)
+  {
     showMessage("You have no products yet.");
     return;
   }
 
-  productsBody.innerHTML = products.map((product) => {
+  productsBody.innerHTML = products.map(function(product)
+  {
     return createRow(product);
   }).join("");
 
   productsTable.hidden = false;
 }
 
-// ================= Message instead of the table (empty or error) =================
+// ================= Show message =================
 
-function showMessage(message) {
+function showMessage(message)
+{
   pageMessage.textContent = message;
   pageMessage.hidden = false;
 }
 
-// ================= Coming from add / edit? Show the saved message =================
+// ================= Message after saving =================
 
 const params = new URLSearchParams(window.location.search);
 
-if (params.get("saved") === "true") {
+if(params.get("saved") === "true")
+{
   document.getElementById("savedMessage").hidden = false;
 }
 
-// ================= First load: guests go to login, sellers see their products =================
+// ================= Start =================
 
-if (!user) {
+if(!user)
+{
   window.location.href = "login.html";
-} else {
+}
+else
+{
   getSellerProducts(user.id)
-    .then((products) => {
+    .then(function(products)
+    {
       renderProducts(products);
     })
-    .catch((error) => {
+    .catch(function(error)
+    {
       showMessage("Could not load your products. Please try again later.");
     });
 }

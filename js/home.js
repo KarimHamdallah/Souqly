@@ -1,15 +1,16 @@
 import { getProducts, getUsers } from "./api.js";
 
-// ================= Page elements and seller names ({ sellerId: name }) =================
+// ================= Products =================
 
 const productsGrid = document.getElementById("productsGrid");
 const productsCount = document.getElementById("productsCount");
 
 let sellerNames = {};
 
-// ================= Build the HTML of one product card =================
+// ================= Create product card =================
 
-function createCard(product) {
+function createCard(product)
+{
   return `
     <div class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
       <img
@@ -35,67 +36,75 @@ function createCard(product) {
   `;
 }
 
-// ================= Show all the cards and their count =================
+// ================= Show products =================
 
-function renderProducts(products) {
-  productsGrid.innerHTML = products.map((product) => {
+function renderProducts(products)
+{
+  productsGrid.innerHTML = products.map(function(product)
+  {
     return createCard(product);
   }).join("");
   productsCount.textContent = `Showing ${products.length} products`;
 }
 
-// ================= Error message when the server doesn't answer =================
-
-function showError() {
+function showError()
+{
   productsGrid.innerHTML = `<p class="text-sm text-red-600">Could not load products. Please try again later.</p>`;
 }
 
-// ================= Category buttons: active and inactive styles =================
+// ================= Category buttons =================
 
 const categoryFilter = document.getElementById("categoryFilter");
 
 const activeClasses = ["bg-primary", "text-white"];
 const inactiveClasses = ["border", "border-slate-300", "text-slate-700", "bg-white", "hover:bg-slate-100"];
 
-// ================= Build one category button =================
-
-function buildCategoryButton(category, isActive) {
+function buildCategoryButton(category, isActive)
+{
   const label = category[0].toUpperCase() + category.slice(1);
   const colors = (isActive ? activeClasses : inactiveClasses).join(" ");
 
   return `<button data-category="${category}" class="cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium ${colors}">${label}</button>`;
 }
 
-// ================= Get the categories from the products (Set removes duplicates) =================
+// ================= Get categories without repeating =================
 
-function renderCategories(products) {
-  const categories = products.map((product) => {
+function renderCategories(products)
+{
+  const categories = products.map(function(product)
+  {
     return product.category;
   });
   const uniqueCategories = [...new Set(categories)];
 
-  const buttons = uniqueCategories.map((category) => {
+  const buttons = uniqueCategories.map(function(category)
+  {
     return buildCategoryButton(category, false);
   }).join("");
 
   categoryFilter.innerHTML = buildCategoryButton("all", true) + buttons;
 }
 
-// ================= Highlight the clicked category only =================
+// ================= Change the active button color =================
 
-function setActiveButton(activeButton) {
-  categoryFilter.querySelectorAll("button").forEach((button) => {
-    if (button === activeButton) {
+function setActiveButton(activeButton)
+{
+  categoryFilter.querySelectorAll("button").forEach(function(button)
+  {
+    if(button === activeButton)
+    {
       button.classList.remove(...inactiveClasses);
       button.classList.add(...activeClasses);
-    } else {
+    }
+    else
+    {
       button.classList.remove(...activeClasses);
       button.classList.add(...inactiveClasses);
     }
   });
 }
 
-// ================= Filters: the current choices of the user =================
+// ================= Filters =================
 
 const searchInput = document.getElementById("searchInput");
 const minPriceInput = document.getElementById("minPrice");
@@ -110,23 +119,27 @@ const filters = {
   order: "",
 };
 
-// ================= Ask the backend for the products that match the filters =================
+// ================= Get products with the filters =================
 
-function loadProducts() {
+function loadProducts()
+{
   getProducts(filters)
-    .then((products) => {
+    .then(function(products)
+    {
       renderProducts(products);
     })
-    .catch((error) => {
+    .catch(function(error)
+    {
       showError();
     });
 }
 
-// ================= Filter by category (one listener for all the buttons) =================
+// ================= Category filter =================
 
-categoryFilter.addEventListener("click", (e) => {
+categoryFilter.addEventListener("click", function(e)
+{
   const button = e.target.closest("button");
-  if (!button) return;
+  if(!button) return;
 
   setActiveButton(button);
 
@@ -135,47 +148,53 @@ categoryFilter.addEventListener("click", (e) => {
   loadProducts();
 });
 
-// ================= Search while typing =================
+// ================= Search =================
 
-searchInput.addEventListener("input", () => {
+searchInput.addEventListener("input", function()
+{
   filters.search = searchInput.value.trim();
   loadProducts();
 });
 
-// ================= Filter by price: from =================
+// ================= Price filter =================
 
-minPriceInput.addEventListener("input", () => {
+minPriceInput.addEventListener("input", function()
+{
   filters.minPrice = minPriceInput.value;
   loadProducts();
 });
 
-// ================= Filter by price: to =================
-
-maxPriceInput.addEventListener("input", () => {
+maxPriceInput.addEventListener("input", function()
+{
   filters.maxPrice = maxPriceInput.value;
   loadProducts();
 });
 
-// ================= Sort by price =================
+// ================= Sort =================
 
-sortSelect.addEventListener("change", () => {
+sortSelect.addEventListener("change", function()
+{
   filters.order = sortSelect.value;
   loadProducts();
 });
 
-// ================= First load: seller names, then products =================
+// ================= Start: get seller names then products =================
 
 getUsers()
-  .then((users) => {
-    users.forEach((user) => {
+  .then(function(users)
+  {
+    users.forEach(function(user)
+    {
       sellerNames[user.id] = user.name;
     });
     return getProducts();
   })
-  .then((products) => {
+  .then(function(products)
+  {
     renderCategories(products);
     renderProducts(products);
   })
-  .catch((error) => {
+  .catch(function(error)
+  {
     showError();
   });

@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Product orders · Souqly</title>
 
-    <!-- ================= Font, icons, Tailwind (css/output.css) and tab icon ================= -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -21,13 +20,12 @@
     <!-- ================= Navbar ================= -->
     <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/80 backdrop-blur">
       <nav class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
-        <!-- ================= Logo (navbar.js also goes to this link after logout) ================= -->
         <a id="homeLink" href="../index.html" class="flex items-center gap-2">
           <img src="../assets/images/logo.svg" alt="Souqly logo" width="32" height="32" class="size-8" />
           <span class="text-lg font-bold">Souqly</span>
         </a>
 
-        <!-- ================= Guest buttons (navbar.js hides them after login) ================= -->
+        <!-- ================= Guest buttons ================= -->
         <div id="guestLinks" class="ml-auto flex items-center gap-2">
           <a
             href="login.html"
@@ -41,7 +39,7 @@
           >
         </div>
 
-        <!-- ================= Logged-in user (hidden until navbar.js shows it) ================= -->
+        <!-- ================= User menu ================= -->
         <div id="userLinks" class="ml-auto flex items-center gap-2" hidden>
           <a
             href="add-product.html"
@@ -51,7 +49,6 @@
             Sell a product
           </a>
 
-          <!-- ================= User menu (details opens and closes without JS) ================= -->
           <details id="userMenu" class="relative">
             <summary class="flex cursor-pointer list-none items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-100">
               <i class="bi bi-person-circle text-primary"></i>
@@ -75,14 +72,13 @@
       </nav>
     </header>
 
-    <!-- ================= Orders of one product ================= -->
+    <!-- ================= Product orders ================= -->
     <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
       <a href="my-products.html" class="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
         <i class="bi bi-arrow-left"></i>
         Back to My products
       </a>
 
-      <!-- ================= Product card ================= -->
       <div id="productCard" class="mt-4 flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" hidden>
         <img id="productImage" src="" alt="" class="size-16 rounded-lg bg-slate-100 object-cover" />
         <div class="flex-1">
@@ -95,10 +91,9 @@
         <a id="editLink" href="" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100">Edit product</a>
       </div>
 
-      <!-- ================= Message (no orders, or an error) ================= -->
       <p id="pageMessage" class="mt-6 rounded-xl border border-slate-200 bg-white p-8 text-center text-slate-500" hidden></p>
 
-      <!-- ================= Orders table (rows are built by product-orders.js) ================= -->
+      <!-- ================= Orders table ================= -->
       <div id="ordersTable" class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm" hidden>
         <table class="w-full text-left text-sm">
           <thead class="bg-slate-100 text-xs text-slate-500 uppercase">
@@ -111,7 +106,7 @@
           </thead>
           <tbody id="ordersBody"></tbody>
 
-          <!-- ================= Summary: units sold and revenue ================= -->
+          <!-- ================= Total ================= -->
           <tfoot class="border-t border-slate-200 bg-slate-100">
             <tr>
               <td class="px-4 py-3 font-medium" colspan="2">Summary</td>
@@ -134,7 +129,6 @@
       </div>
     </footer>
 
-    <!-- ================= Scripts ================= -->
     <script type="module" src="../js/navbar.js"></script>
     <script type="module" src="../js/product-orders.js"></script>
   </body>
