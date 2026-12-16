@@ -10,7 +10,10 @@ const categoryInput = document.getElementById("category");
 const priceInput = document.getElementById("price");
 const stockInput = document.getElementById("stock");
 const imageInput = document.getElementById("image");
+const imageLinkInput = document.getElementById("imageLink");
+const imageBox = document.getElementById("imageBox");
 const imagePreview = document.getElementById("imagePreview");
+const removeImageBtn = document.getElementById("removeImageBtn");
 const saveBtn = document.getElementById("saveBtn");
 
 const user = JSON.parse(localStorage.getItem("user"));
@@ -20,7 +23,7 @@ const user = JSON.parse(localStorage.getItem("user"));
 const params = new URLSearchParams(window.location.search);
 const productId = params.get("id");
 
-let imageBase64 = "";
+let productImage = "";
 
 function showError(message)
 {
@@ -28,7 +31,16 @@ function showError(message)
   formError.hidden = false;
 }
 
-// ================= Convert image to Base64 =================
+// ================= Save the image and show it =================
+
+function setImage(image)
+{
+  productImage = image;
+  imagePreview.src = image;
+  imageBox.hidden = image === "";
+}
+
+// ================= Upload image: convert it to Base64 =================
 
 const MAX_IMAGE_SIZE = 1024 * 1024;
 
@@ -50,12 +62,30 @@ imageInput.addEventListener("change", function()
 
   reader.addEventListener("load", function()
   {
-    imageBase64 = reader.result;
-    imagePreview.src = imageBase64;
-    imagePreview.hidden = false;
+    setImage(reader.result);
+    imageLinkInput.disabled = true;
   });
 
   reader.readAsDataURL(file);
+});
+
+// ================= Or use image link =================
+
+imageLinkInput.addEventListener("input", function()
+{
+  setImage(imageLinkInput.value.trim());
+  imageInput.disabled = productImage !== "";
+});
+
+// ================= Remove image and open the two inputs again =================
+
+removeImageBtn.addEventListener("click", function()
+{
+  setImage("");
+  imageInput.value = "";
+  imageLinkInput.value = "";
+  imageInput.disabled = false;
+  imageLinkInput.disabled = false;
 });
 
 // ================= Fill the form for edit =================
@@ -72,10 +102,17 @@ function fillForm(product)
   priceInput.value = product.price;
   stockInput.value = product.stock;
 
-  imageBase64 = product.image;
-  imagePreview.src = product.image;
-  imagePreview.hidden = false;
-  imageInput.required = false;
+  setImage(product.image);
+
+  if(product.image.startsWith("http"))
+  {
+    imageLinkInput.value = product.image;
+    imageInput.disabled = true;
+  }
+  else
+  {
+    imageLinkInput.disabled = true;
+  }
 
   form.hidden = false;
 }
@@ -105,12 +142,18 @@ form.addEventListener("submit", function(e)
     category: categoryInput.value,
     price: Number(priceInput.value),
     stock: Number(stockInput.value),
-    image: imageBase64,
+    image: productImage,
   };
 
   if(!product.title || !product.description)
   {
     showError("Title and description can't be empty.");
+    return;
+  }
+
+  if(!product.image)
+  {
+    showError("Upload an image or add an image link.");
     return;
   }
 
