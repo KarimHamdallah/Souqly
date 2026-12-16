@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin · Souqly</title>
+
+    <!-- ================= Font, icons, Tailwind (css/output.css) and tab icon ================= -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="../css/output.css" />
+    <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml" />
+  </head>
+
+  <body class="min-h-screen bg-slate-50 font-sans text-slate-900 antialiased md:flex">
+    <!-- ================= Sidebar ================= -->
+    <aside class="flex flex-col border-b border-slate-200 bg-white md:sticky md:top-0 md:h-screen md:w-56 md:shrink-0 md:border-r md:border-b-0">
+      <div class="flex items-center gap-2 border-b border-slate-200 px-4 py-4">
+        <img src="../assets/images/logo.svg" alt="Souqly logo" width="32" height="32" class="size-8" />
+        <span class="text-lg font-bold">Souqly</span>
+        <span class="ml-auto rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">Admin</span>
+      </div>
+
+      <!-- ================= Sections and logout (data-section is read by admin.js) ================= -->
+      <nav class="flex gap-1 overflow-x-auto p-3 md:flex-col">
+        <button data-section="users" class="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium hover:bg-slate-100">
+          <i class="bi bi-people"></i> Users
+        </button>
+        <button data-section="products" class="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium hover:bg-slate-100">
+          <i class="bi bi-box-seam"></i> Products
+        </button>
+        <button data-section="orders" class="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium hover:bg-slate-100">
+          <i class="bi bi-receipt"></i> Orders
+        </button>
+        <button id="logoutBtn" class="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50">
+          <i class="bi bi-box-arrow-right"></i> Logout
+        </button>
+      </nav>
+    </aside>
+
+    <!-- ================= Content: one section is shown at a time ================= -->
+    <main class="min-w-0 flex-1 p-4 md:p-8">
+      <p id="adminError" class="mb-6 rounded-xl border border-red-200 bg-red-100 p-3 text-center text-sm font-medium text-red-600" hidden></p>
+
+      <!-- ================= Users ================= -->
+      <section id="usersSection" hidden>
+        <h1 class="text-2xl font-bold">Users</h1>
+        <p class="mt-1 text-sm text-slate-500">Moderate marketplace accounts and manage access.</p>
+
+        <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-100 text-xs text-slate-500 uppercase">
+              <tr>
+                <th class="px-4 py-3">Name</th>
+                <th class="px-4 py-3">Email</th>
+                <th class="px-4 py-3">Role</th>
+                <th class="px-4 py-3">Status</th>
+                <th class="px-4 py-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="usersBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= Products ================= -->
+      <section id="productsSection" hidden>
+        <h1 class="text-2xl font-bold">Products</h1>
+        <p class="mt-1 text-sm text-slate-500">Review seller submissions, approve listings, or remove policy violations.</p>
+
+        <!-- ================= Filter by status ================= -->
+        <select id="statusFilter" class="mt-6 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-primary focus:outline-none">
+          <option value="">All products</option>
+          <option value="false">Pending</option>
+          <option value="true">Approved</option>
+        </select>
+
+        <div class="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-100 text-xs text-slate-500 uppercase">
+              <tr>
+                <th class="px-4 py-3">Product</th>
+                <th class="px-4 py-3">Seller</th>
+                <th class="px-4 py-3">Price</th>
+                <th class="px-4 py-3">Stock</th>
+                <th class="px-4 py-3">Status</th>
+                <th class="px-4 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= Orders ================= -->
+      <section id="ordersSection" hidden>
+        <h1 class="text-2xl font-bold">Orders</h1>
+        <p class="mt-1 text-sm text-slate-500">Every order placed on the marketplace, newest first.</p>
+
+        <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-100 text-xs text-slate-500 uppercase">
+              <tr>
+                <th class="px-4 py-3">Order</th>
+                <th class="px-4 py-3">Product</th>
+                <th class="px-4 py-3">Buyer</th>
+                <th class="px-4 py-3">Date</th>
+                <th class="px-4 py-3">Quantity</th>
+                <th class="px-4 py-3 text-right">Total</th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= Delete dialog ================= -->
+    <dialog id="deleteDialog" class="m-auto w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl backdrop:bg-slate-900/40">
+      <h2 class="text-lg font-semibold">Delete this product?</h2>
+      <p class="mt-2 text-sm text-slate-500">
+        <span id="deleteTitle" class="font-semibold text-slate-800"></span>
+        and all its orders will be deleted. This can't be undone.
+      </p>
+      <div class="mt-6 flex justify-end gap-2">
+        <button id="cancelDeleteBtn" class="cursor-pointer rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100">Cancel</button>
+        <button id="confirmDeleteBtn" class="cursor-pointer rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700">Delete</button>
+      </div>
+    </dialog>
+
+    <!-- ================= Scripts ================= -->
+    <script type="module" src="../js/admin.js"></script>
+  </body>
+</html>

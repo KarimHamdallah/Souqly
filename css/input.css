@@ -1,16 +1,9 @@
-/* =========================================================
-   Souqly - Tailwind input file
-   Tailwind reads this file and generates css/output.css,
-   which is the file the HTML pages link to.
-   Run while working:  npm run css
-   ========================================================= */
+/* ================= Tailwind: npm run css turns this file into output.css ================= */
 
 @import "tailwindcss";
 
-/* ---------- Souqly colors & font ----------
-   Each color here becomes classes automatically:
-   --color-primary  ->  bg-primary, text-primary, border-primary ...
-   Values come from the Stitch design system. */
+/* ================= Souqly font and colors (--color-primary → bg-primary, text-primary...) ================= */
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 
@@ -19,7 +12,7 @@
   --color-accent: #f59e0b;
   --color-price: #b45309;
 
-  /* Shake left and right, then stop -> class: animate-shake */
+  /* ================= Shake animation → class animate-shake ================= */
   --animate-shake: shake 0.4s ease-in-out;
 
   @keyframes shake {
@@ -28,7 +21,7 @@
     40%, 80% { transform: translateX(6px); }
   }
 
-  /* Slide down + fade in -> class: animate-slide-in */
+  /* ================= Slide-in animation → class animate-slide-in ================= */
   --animate-slide-in: slide-in 0.5s ease-out;
 
   @keyframes slide-in {

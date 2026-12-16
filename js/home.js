@@ -1,9 +1,13 @@
-import { getProducts } from "./api.js";
+import { getProducts, getUsers } from "./api.js";
 
-// ================= Products =================
+// ================= Page elements and seller names ({ sellerId: name }) =================
 
 const productsGrid = document.getElementById("productsGrid");
 const productsCount = document.getElementById("productsCount");
+
+let sellerNames = {};
+
+// ================= Build the HTML of one product card =================
 
 function createCard(product) {
   return `
@@ -16,6 +20,10 @@ function createCard(product) {
       <div class="flex flex-1 flex-col p-4">
         <p class="text-xs font-semibold tracking-wide text-primary uppercase">${product.category}</p>
         <h3 class="mt-1 font-semibold">${product.title}</h3>
+        <p class="mt-1 flex items-center gap-1 text-xs text-slate-500">
+          <i class="bi bi-shop"></i>
+          ${sellerNames[product.sellerId] || "Unknown seller"}
+        </p>
         <p class="mt-1 font-bold text-price">$${product.price}</p>
         <a
           href="html/product.html?id=${product.id}"
@@ -27,6 +35,8 @@ function createCard(product) {
   `;
 }
 
+// ================= Show all the cards and their count =================
+
 function renderProducts(products) {
   productsGrid.innerHTML = products.map((product) => {
     return createCard(product);
@@ -34,16 +44,20 @@ function renderProducts(products) {
   productsCount.textContent = `Showing ${products.length} products`;
 }
 
+// ================= Error message when the server doesn't answer =================
+
 function showError() {
   productsGrid.innerHTML = `<p class="text-sm text-red-600">Could not load products. Please try again later.</p>`;
 }
 
-// ================= Category buttons =================
+// ================= Category buttons: active and inactive styles =================
 
 const categoryFilter = document.getElementById("categoryFilter");
 
 const activeClasses = ["bg-primary", "text-white"];
 const inactiveClasses = ["border", "border-slate-300", "text-slate-700", "bg-white", "hover:bg-slate-100"];
+
+// ================= Build one category button =================
 
 function buildCategoryButton(category, isActive) {
   const label = category[0].toUpperCase() + category.slice(1);
@@ -51,6 +65,8 @@ function buildCategoryButton(category, isActive) {
 
   return `<button data-category="${category}" class="cursor-pointer rounded-full px-4 py-1.5 text-sm font-medium ${colors}">${label}</button>`;
 }
+
+// ================= Get the categories from the products (Set removes duplicates) =================
 
 function renderCategories(products) {
   const categories = products.map((product) => {
@@ -65,6 +81,8 @@ function renderCategories(products) {
   categoryFilter.innerHTML = buildCategoryButton("all", true) + buttons;
 }
 
+// ================= Highlight the clicked category only =================
+
 function setActiveButton(activeButton) {
   categoryFilter.querySelectorAll("button").forEach((button) => {
     if (button === activeButton) {
@@ -77,7 +95,7 @@ function setActiveButton(activeButton) {
   });
 }
 
-// ================= Filters (done by the backend) =================
+// ================= Filters: the current choices of the user =================
 
 const searchInput = document.getElementById("searchInput");
 const minPriceInput = document.getElementById("minPrice");
@@ -92,6 +110,8 @@ const filters = {
   order: "",
 };
 
+// ================= Ask the backend for the products that match the filters =================
+
 function loadProducts() {
   getProducts(filters)
     .then((products) => {
@@ -101,6 +121,8 @@ function loadProducts() {
       showError();
     });
 }
+
+// ================= Filter by category (one listener for all the buttons) =================
 
 categoryFilter.addEventListener("click", (e) => {
   const button = e.target.closest("button");
@@ -113,29 +135,43 @@ categoryFilter.addEventListener("click", (e) => {
   loadProducts();
 });
 
+// ================= Search while typing =================
+
 searchInput.addEventListener("input", () => {
   filters.search = searchInput.value.trim();
   loadProducts();
 });
+
+// ================= Filter by price: from =================
 
 minPriceInput.addEventListener("input", () => {
   filters.minPrice = minPriceInput.value;
   loadProducts();
 });
 
+// ================= Filter by price: to =================
+
 maxPriceInput.addEventListener("input", () => {
   filters.maxPrice = maxPriceInput.value;
   loadProducts();
 });
+
+// ================= Sort by price =================
 
 sortSelect.addEventListener("change", () => {
   filters.order = sortSelect.value;
   loadProducts();
 });
 
-// ================= First load =================
+// ================= First load: seller names, then products =================
 
-getProducts()
+getUsers()
+  .then((users) => {
+    users.forEach((user) => {
+      sellerNames[user.id] = user.name;
+    });
+    return getProducts();
+  })
   .then((products) => {
     renderCategories(products);
     renderProducts(products);

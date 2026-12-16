@@ -1,6 +1,6 @@
 import { getProduct, getUser, addOrder, updateProduct } from "./api.js";
 
-// ================= Page elements =================
+// ================= Page elements, logged-in user and current product =================
 
 const pageError = document.getElementById("pageError");
 const productDetails = document.getElementById("productDetails");
@@ -32,17 +32,21 @@ function renderProduct(product) {
   productDetails.hidden = false;
 }
 
+// ================= Page error (product not found) =================
+
 function showError(message) {
   pageError.textContent = message;
   pageError.hidden = false;
 }
 
-// ================= Buy rules =================
+// ================= Message above the Buy button =================
 
 function showBuyMessage(message) {
   buyMessage.textContent = message;
   buyMessage.hidden = false;
 }
+
+// ================= Buy rules: not your own product, not out of stock =================
 
 function setupBuyButton(product) {
   if (user && product.sellerId === user.id) {
@@ -59,6 +63,8 @@ function setupBuyButton(product) {
     showBuyMessage("This product is out of stock.");
   }
 }
+
+// ================= Buy now: must be logged in, with a valid quantity =================
 
 buyBtn.addEventListener("click", () => {
   if (!user) {
@@ -77,7 +83,7 @@ buyBtn.addEventListener("click", () => {
   openCheckout(quantity);
 });
 
-// ================= Checkout (mock payment) =================
+// ================= Checkout elements =================
 
 const checkoutDialog = document.getElementById("checkoutDialog");
 const successDialog = document.getElementById("successDialog");
@@ -85,6 +91,8 @@ const confirmOrderBtn = document.getElementById("confirmOrderBtn");
 const checkoutError = document.getElementById("checkoutError");
 
 let selectedQuantity = 1;
+
+// ================= Open the checkout dialog (mock payment) =================
 
 function openCheckout(quantity) {
   selectedQuantity = quantity;
@@ -99,6 +107,8 @@ function openCheckout(quantity) {
   checkoutDialog.showModal();
 }
 
+// ================= Close the dialogs =================
+
 document.getElementById("closeCheckoutBtn").addEventListener("click", () => {
   checkoutDialog.close();
 });
@@ -111,12 +121,15 @@ document.getElementById("closeSuccessBtn").addEventListener("click", () => {
   successDialog.close();
 });
 
+// ================= Confirm: save the order, then decrease the stock =================
+
 confirmOrderBtn.addEventListener("click", () => {
   const order = {
     productId: currentProduct.id,
     userId: user.id,
     quantity: selectedQuantity,
     totalAmount: Number((currentProduct.price * selectedQuantity).toFixed(2)),
+    date: new Date().toISOString(),
   };
 
   confirmOrderBtn.disabled = true;
@@ -143,7 +156,7 @@ confirmOrderBtn.addEventListener("click", () => {
     });
 });
 
-// ================= Load the product =================
+// ================= First load: get the product by the id in the URL, then its seller =================
 
 const params = new URLSearchParams(window.location.search);
 const productId = params.get("id");
@@ -153,6 +166,11 @@ if (!productId) {
 } else {
   getProduct(productId)
     .then((product) => {
+      // ================= Not approved → go to catch (Product not found) =================
+      if (!product.isApproved) {
+        throw new Error("Product is not approved");
+      }
+
       currentProduct = product;
       renderProduct(product);
       setupBuyButton(product);

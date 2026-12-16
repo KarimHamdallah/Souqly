@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Register · Souqly</title>
 
-    <!-- Inter font (Google Fonts) -->
+    <!-- ================= Font, icons, Tailwind (css/output.css) and tab icon ================= -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,16 +13,13 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
     />
 
-    <!-- Bootstrap Icons (icons only, not Bootstrap itself) -->
     <link
       rel="stylesheet"
       href="../node_modules/bootstrap-icons/font/bootstrap-icons.min.css"
     />
 
-    <!-- Tailwind output (generated from css/input.css by "npm run css") -->
     <link rel="stylesheet" href="../css/output.css" />
 
-    <!-- Tab icon -->
     <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml" />
   </head>
 
@@ -30,8 +27,8 @@
     class="bg-linear-to-br from-violet-100 via-white to-teal-100 font-sans"
   >
     <div class="flex justify-center items-center h-screen">
-      <!-- Wrapper: holds the link + the card, and sets their width -->
       <div class="w-full max-w-sm">
+        <!-- ================= Back to home ================= -->
         <a
           href="../index.html"
           class="mb-4 inline-flex items-center gap-1 text-sm text-slate-500 hover:text-slate-800"
@@ -40,6 +37,7 @@
           Back to home
         </a>
 
+      <!-- ================= Register card ================= -->
       <div class="bg-white p-8 rounded-lg shadow-[0_0_30px_rgba(0,0,0,0.1)]">
         <div class="flex items-center justify-center gap-2 mb-4">
           <img src="../assets/images/logo.svg" alt="Souqly logo" width="36" height="36" class="size-9" />
@@ -50,6 +48,7 @@
           Join Souqly to start buying and selling
         </p>
 
+        <!-- ================= Register form (pattern and minlength = checks by the browser) ================= -->
         <form id="registerForm">
           <div class="mb-4">
             <label for="name" class="block text-sm font-medium mb-1.5">Full name</label>
@@ -117,6 +116,7 @@
           </button>
         </form>
 
+        <!-- ================= Link to login ================= -->
         <p class="mt-6 text-center text-sm text-slate-500">
           Already have an account?
           <a href="login.html" class="font-semibold text-primary hover:underline">Login</a>
@@ -125,6 +125,7 @@
       </div>
     </div>
 
+    <!-- ================= Scripts ================= -->
     <script type="module" src="../js/register.js"></script>
   </body>
 </html>

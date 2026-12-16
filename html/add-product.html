@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sell a product · Souqly</title>
+
+    <!-- ================= Font, icons, Tailwind (css/output.css) and tab icon ================= -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="../css/output.css" />
+    <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml" />
+  </head>
+
+  <body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-900 antialiased">
+    <!-- ================= Navbar ================= -->
+    <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/80 backdrop-blur">
+      <nav class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
+        <!-- ================= Logo (navbar.js also goes to this link after logout) ================= -->
+        <a id="homeLink" href="../index.html" class="flex items-center gap-2">
+          <img src="../assets/images/logo.svg" alt="Souqly logo" width="32" height="32" class="size-8" />
+          <span class="text-lg font-bold">Souqly</span>
+        </a>
+
+        <!-- ================= Guest buttons (navbar.js hides them after login) ================= -->
+        <div id="guestLinks" class="ml-auto flex items-center gap-2">
+          <a
+            href="login.html"
+            class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100"
+            >Login</a
+          >
+          <a
+            href="register.html"
+            class="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover"
+            >Register</a
+          >
+        </div>
+
+        <!-- ================= Logged-in user (hidden until navbar.js shows it) ================= -->
+        <div id="userLinks" class="ml-auto flex items-center gap-2" hidden>
+          <a
+            href="add-product.html"
+            class="flex items-center gap-1 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover"
+          >
+            <i class="bi bi-plus-lg"></i>
+            Sell a product
+          </a>
+
+          <!-- ================= User menu (details opens and closes without JS) ================= -->
+          <details id="userMenu" class="relative">
+            <summary class="flex cursor-pointer list-none items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-100">
+              <i class="bi bi-person-circle text-primary"></i>
+              <span id="userName"></span>
+              <i class="bi bi-chevron-down text-xs"></i>
+            </summary>
+
+            <div class="absolute right-0 mt-2 w-44 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 text-sm shadow-lg">
+              <a href="my-orders.html" class="flex items-center gap-2 px-4 py-2 hover:bg-slate-100">
+                <i class="bi bi-bag"></i> My orders
+              </a>
+              <a href="my-products.html" class="flex items-center gap-2 px-4 py-2 hover:bg-slate-100">
+                <i class="bi bi-box-seam"></i> My products
+              </a>
+              <button id="logoutBtn" class="flex w-full cursor-pointer items-center gap-2 px-4 py-2 text-red-600 hover:bg-red-50">
+                <i class="bi bi-box-arrow-right"></i> Logout
+              </button>
+            </div>
+          </details>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ================= Add / edit product ================= -->
+    <main class="mx-auto w-full max-w-2xl flex-1 px-4 py-8">
+      <a href="my-products.html" class="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+        <i class="bi bi-arrow-left"></i>
+        Back to My products
+      </a>
+
+      <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h1 id="pageTitle" class="text-2xl font-bold">Sell a product</h1>
+        <p class="mt-1 border-b border-slate-200 pb-4 text-sm text-slate-500">Provide clear details and a square product photo for buyers.</p>
+
+        <!-- ================= Approval note (hidden when editing) ================= -->
+        <p id="approvalNote" class="mt-4 rounded-lg border border-primary/20 bg-primary/10 p-3 text-sm text-primary">
+          <i class="bi bi-info-circle"></i>
+          New products appear to buyers after admin approval.
+        </p>
+
+        <!-- ================= Form error (filled by add-product.js) ================= -->
+        <p id="formError" class="mt-4 rounded-lg border border-red-200 bg-red-100 p-3 text-center text-sm font-medium text-red-600" hidden></p>
+
+        <!-- ================= Product form ================= -->
+        <form id="productForm" class="mt-4 space-y-4" hidden>
+          <div>
+            <label for="title" class="mb-1.5 block text-sm font-medium">Product title</label>
+            <input type="text" id="title" required minlength="3" maxlength="80" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-primary focus:ring-4 focus:ring-primary/15 focus:outline-none" />
+          </div>
+
+          <div>
+            <label for="description" class="mb-1.5 block text-sm font-medium">Description</label>
+            <textarea id="description" rows="4" required minlength="10" maxlength="500" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-primary focus:ring-4 focus:ring-primary/15 focus:outline-none"></textarea>
+          </div>
+
+          <!-- ================= Category, price and stock ================= -->
+          <div class="grid gap-4 sm:grid-cols-3">
+            <div>
+              <label for="category" class="mb-1.5 block text-sm font-medium">Category</label>
+              <select id="category" required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-primary focus:ring-4 focus:ring-primary/15 focus:outline-none">
+                <option value="">Choose...</option>
+                <option value="electronics">Electronics</option>
+                <option value="fashion">Fashion</option>
+                <option value="home">Home</option>
+                <option value="sports">Sports</option>
+              </select>
+            </div>
+            <div>
+              <label for="price" class="mb-1.5 block text-sm font-medium">Price (USD)</label>
+              <input type="number" id="price" required min="0.01" step="0.01" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-primary focus:ring-4 focus:ring-primary/15 focus:outline-none" />
+            </div>
+            <div>
+              <label for="stock" class="mb-1.5 block text-sm font-medium">Stock</label>
+              <input type="number" id="stock" required min="0" step="1" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-primary focus:ring-4 focus:ring-primary/15 focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <!-- ================= Image and its preview ================= -->
+            <label for="image" class="mb-1.5 block text-sm font-medium">Image (max 1 MB)</label>
+            <input type="file" id="image" accept="image/*" required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-primary focus:ring-4 focus:ring-primary/15 focus:outline-none cursor-pointer" />
+            <img id="imagePreview" src="" alt="Product preview" class="mt-3 size-24 rounded-lg bg-slate-100 object-cover" hidden />
+          </div>
+
+          <!-- ================= Cancel and save ================= -->
+          <div class="flex justify-end gap-2 border-t border-slate-200 pt-4">
+            <a href="my-products.html" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium hover:bg-slate-100">Cancel</a>
+            <button type="submit" id="saveBtn" class="cursor-pointer rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-50">
+              Save product
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- ================= Footer ================= -->
+    <footer class="border-t border-slate-200 bg-white">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 text-sm text-slate-500">
+        <div class="flex items-center gap-2">
+          <img src="../assets/images/logo.svg" alt="" width="20" height="20" class="size-5" />
+          <span><span class="font-semibold text-slate-700">Souqly</span> — Community Marketplace</span>
+        </div>
+        <p>&copy; 2026 Souqly. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- ================= Scripts ================= -->
+    <script type="module" src="../js/navbar.js"></script>
+    <script type="module" src="../js/add-product.js"></script>
+  </body>
+</html>

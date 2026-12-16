@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My orders · Souqly</title>
+
+    <!-- ================= Font, icons, Tailwind (css/output.css) and tab icon ================= -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="../css/output.css" />
+    <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml" />
+  </head>
+
+  <body class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-900 antialiased">
+    <!-- ================= Navbar ================= -->
+    <header class="sticky top-0 z-10 border-b border-slate-200 bg-white/80 backdrop-blur">
+      <nav class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
+        <!-- ================= Logo (navbar.js also goes to this link after logout) ================= -->
+        <a id="homeLink" href="../index.html" class="flex items-center gap-2">
+          <img src="../assets/images/logo.svg" alt="Souqly logo" width="32" height="32" class="size-8" />
+          <span class="text-lg font-bold">Souqly</span>
+        </a>
+
+        <!-- ================= Guest buttons (navbar.js hides them after login) ================= -->
+        <div id="guestLinks" class="ml-auto flex items-center gap-2">
+          <a
+            href="login.html"
+            class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:bg-slate-100"
+            >Login</a
+          >
+          <a
+            href="register.html"
+            class="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover"
+            >Register</a
+          >
+        </div>
+
+        <!-- ================= Logged-in user (hidden until navbar.js shows it) ================= -->
+        <div id="userLinks" class="ml-auto flex items-center gap-2" hidden>
+          <a
+            href="add-product.html"
+            class="flex items-center gap-1 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover"
+          >
+            <i class="bi bi-plus-lg"></i>
+            Sell a product
+          </a>
+
+          <!-- ================= User menu (details opens and closes without JS) ================= -->
+          <details id="userMenu" class="relative">
+            <summary class="flex cursor-pointer list-none items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium hover:bg-slate-100">
+              <i class="bi bi-person-circle text-primary"></i>
+              <span id="userName"></span>
+              <i class="bi bi-chevron-down text-xs"></i>
+            </summary>
+
+            <div class="absolute right-0 mt-2 w-44 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 text-sm shadow-lg">
+              <a href="my-orders.html" class="flex items-center gap-2 px-4 py-2 hover:bg-slate-100">
+                <i class="bi bi-bag"></i> My orders
+              </a>
+              <a href="my-products.html" class="flex items-center gap-2 px-4 py-2 hover:bg-slate-100">
+                <i class="bi bi-box-seam"></i> My products
+              </a>
+              <button id="logoutBtn" class="flex w-full cursor-pointer items-center gap-2 px-4 py-2 text-red-600 hover:bg-red-50">
+                <i class="bi bi-box-arrow-right"></i> Logout
+              </button>
+            </div>
+          </details>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ================= My orders ================= -->
+    <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+      <h1 class="text-2xl font-bold">My orders</h1>
+      <p class="mt-1 text-sm text-slate-500">Everything you bought on Souqly, newest first.</p>
+
+      <!-- ================= Message (no orders, or an error) ================= -->
+      <p id="pageMessage" class="mt-6 rounded-xl border border-slate-200 bg-white p-8 text-center text-slate-500" hidden></p>
+
+      <!-- ================= Orders table (rows are built by my-orders.js) ================= -->
+      <div id="ordersTable" class="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm" hidden>
+        <table class="w-full text-left text-sm">
+          <thead class="bg-slate-100 text-xs text-slate-500 uppercase">
+            <tr>
+              <th class="px-4 py-3">Order</th>
+              <th class="px-4 py-3">Product</th>
+              <th class="px-4 py-3">Date</th>
+              <th class="px-4 py-3">Quantity</th>
+              <th class="px-4 py-3">Total</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- ================= Footer ================= -->
+    <footer class="border-t border-slate-200 bg-white">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 text-sm text-slate-500">
+        <div class="flex items-center gap-2">
+          <img src="../assets/images/logo.svg" alt="" width="20" height="20" class="size-5" />
+          <span><span class="font-semibold text-slate-700">Souqly</span> — Community Marketplace</span>
+        </div>
+        <p>&copy; 2026 Souqly. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- ================= Scripts ================= -->
+    <script type="module" src="../js/navbar.js"></script>
+    <script type="module" src="../js/my-orders.js"></script>
+  </body>
+</html>

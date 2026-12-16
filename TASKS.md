@@ -18,47 +18,56 @@ Design reference: Stitch project "Duplicate of Souqly Marketplace Web App" (🎨
 
 ## 1. Product details + Buy (User) — `html/product.html` 🎨 2 + 5
 
-- [ ] Show one product → `GET /products/:id` (id from `?id=` in the URL)
-- [ ] Quantity input
-- [ ] Buy → **confirmation dialog** (mock payment)
-- [ ] Confirm → `POST /orders` `{ productId, userId, quantity, totalAmount }`
-- [ ] After buying → decrease stock → `PATCH /products/:id` `{ stock: stock - quantity }`
-- [ ] Seller can't buy their own product (`product.sellerId === user.id` → hide / disable Buy)
-- [ ] Guest clicks Buy → go to login
+- [x] Show one product → `GET /products/:id` (id from `?id=` in the URL)
+- [x] Quantity input
+- [x] Buy → **confirmation dialog** (mock payment)
+- [x] Confirm → `POST /orders` `{ productId, userId, quantity, totalAmount }`
+- [x] After buying → decrease stock → `PATCH /products/:id` `{ stock: stock - quantity }`
+- [x] Seller can't buy their own product (`product.sellerId === user.id` → hide / disable Buy)
+- [x] Guest clicks Buy → go to login
+- [x] Seller name on the home cards → one `GET /users`
 
-## 2. My orders (User) — `html/my-orders.html` 🎨 6
+---
 
-- [ ] Order history → `GET /orders?userId=:id`
+# Remaining — in order, one piece at a time
 
-## 3. Add / Edit product (User) — `html/add-product.html` 🎨 8
+## 2. Navbar
 
-- [ ] Form: title, description, price, stock (required) + category + image
-- [ ] Image → **Base64** string
-- [ ] Add → `POST /products` `{ ..., sellerId, isApproved: false }`
-- [ ] Edit (stock + other fields) → `PATCH /products/:id`
+- [x] 2.1 Home: logged in → name menu (My orders, My products, Sell a product) + Logout
+- [x] 2.2 Same navbar on `html/product.html` (links and logout must work from inside `html/`)
 
-## 4. My products (User) — `html/my-products.html` 🎨 7 + 9
+## 3. My orders — `html/my-orders.html` 🎨 6
 
-- [ ] Seller's own products → `GET /products?sellerId=:id`
-- [ ] Orders of a product → `GET /orders?productId=:id`
+- [x] 3.1 Order history → `GET /orders?userId=:id`
 
-## 5. Admin dashboard (40%) — `html/admin.html` 🎨 10–13
+## 4. Add / Edit product — `html/add-product.html` 🎨 8
 
-- [ ] Admin user in db.json (`role: "admin"`) + login sends admin to the dashboard
-- [ ] Users: view all → `GET /users`
-- [ ] Ban user → `PATCH /users/:id` `{ isActive: false }`
-- [ ] Products: view all → `GET /products`
-- [ ] Approve / reject → `PATCH /products/:id` `{ isApproved: true | false }`
-- [ ] Delete product → `DELETE /products/:id`
-- [ ] Orders: view all → `GET /orders`
+- [x] 4.1 Form: title, description, price, stock (required) + category + image
+- [x] 4.2 Image → **Base64** string + preview
+- [x] 4.3 Add → `POST /products` `{ ..., sellerId, isApproved: false }`
+- [x] 4.4 Edit (stock + other fields) → `PATCH /products/:id`
 
-## 6. Navbar (needed to reach the pages above)
+## 5. My products — `html/my-products.html` 🎨 7 + 9
 
-- [ ] Logged in → links to My orders, My products, Add product + Logout
-- [ ] Logout → clear localStorage → home
+- [x] 5.1 Seller's own products → `GET /products?sellerId=:id` (Approved / Pending)
+- [x] 5.2 Edit button → opens the form from 4.4
+- [x] 5.3 Orders of a product (`html/product-orders.html`) → `GET /orders?productId=:id`
+
+## 6. Admin dashboard (40%) — `html/admin.html` 🎨 10–13
+
+- [x] 6.1 Admin account (`role: "admin"` in db.json)
+- [x] 6.2 Login sends the admin to the dashboard + only an admin can open it
+- [x] 6.3 Page layout: sidebar with Users / Products / Orders
+- [x] 6.4 Users: view all → `GET /users`
+- [x] 6.5 Users: ban → `PATCH /users/:id` `{ isActive: false }`
+- [x] 6.6 Products: view all → `GET /products`
+- [x] 6.7 Products: approve / reject → `PATCH /products/:id` `{ isApproved: true | false }`
+- [x] 6.8 Products: delete → `DELETE /products/:id`
+- [x] 6.9 Orders: view all → `GET /orders`
 
 ## 7. Delivery
 
-- [ ] README.md (what it is + how to run + test accounts)
-- [ ] `npm run build:css` + commit `css/output.css`
-- [ ] Clear commits + push to GitHub
+- [ ] 7.1 Try every flow as Guest, User and Admin
+- [ ] 7.2 README.md (what it is + how to run + test accounts)
+- [ ] 7.3 `npm run build:css` + commit `css/output.css`
+- [ ] 7.4 Clear commits + push to GitHub
